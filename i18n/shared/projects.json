@@ -1,8 +1,34 @@
 {
   "items": [
     {
+      "id": "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3",
+      "status": "Pågående",
+      "githubUrl": "",
+      "liveUrl": "",
+      "technologyGroups": [
+        {
+          "id": "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517",
+          "items": [
+            "Next.js",
+            "Typescript",
+            "Tailwind CSS",
+            "Shadcn UI",
+            "Vercel"
+          ]
+        },
+        {
+          "id": "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6",
+          "items": [
+            "Supabase",
+            "PostgreSQL",
+            "SQL"
+          ]
+        }
+      ]
+    },
+    {
       "id": "price-watch",
-      "status": "Completed",
+      "status": "Completed 2026-11",
       "githubUrl": "",
       "liveUrl": "",
       "technologyGroups": [

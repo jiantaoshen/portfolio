@@ -68,7 +68,6 @@ export default async function Education({ locale }: EducationProps) {
                     className="font-semibold text-primary transition-colors hover:text-foreground"
                   >
                     {item.thesis}
-                    <span aria-hidden="true"> ↗</span>
                   </a>
                 ) : (
                   <span>{item.thesis}</span>

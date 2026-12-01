@@ -9,19 +9,33 @@
   "projects": {
     "title": "Erfarenhet",
     "items": {
+      "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
+        "title": "Fullstack utvecklare praktiken på Code & Co, Malmö",
+        "description": "Under min praktik utvecklar jag tillsammans med två andra utvecklare och med vägledning från vår mentor en webbapplikation åt en kund. Vi utgår från kundens behov och implementerar funktioner baserat på projektets krav. Mitt huvudsakliga ansvarsområde är att designa och utveckla en administrationspanel med fokus på funktionalitet, användarvänlighet, prestanda och säker åtkomst till data.",
+        "highlights": [
+          "Implementerar CRUD-operationer med Supabases API för effektiv datahantering.",
+          "Implementerar sökning, filtrering och paginering för att begränsa mängden data som hämtas åt gången.",
+          "Konfigurerar Row Level Security (RLS) i Supabase för att begränsa obehörig åtkomst och modifiering av data."
+        ],
+        "technologyCategories": {
+          "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
+          "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
+        },
+        "status": "Pågående"
+      },
       "price-watch": {
-        "title": "Frontend Developer praktiken på Code & Co, Malmö",
+        "title": "Frontend utvecklare praktiken på Code & Co, Malmö",
         "description": "Under min praktik utvecklade jag tillsammans med en annan utvecklare och med vägledning från vår mentor en webbplats åt en förening. Vi utgick från kundens behov och implementerade funktioner utifrån projektets krav.",
         "highlights": [
           "Integrerade Hygraph som headless CMS för dynamisk innehållshantering",
-          "Implementerade ett kontaktformulär med SendGrid Email API",
-          "Använde honeypot-teknik för att motverka automatiserade spaminskick",
+          "Implementerade ett kontaktformulär med SendGrid Email API med honeypot-teknik för att motverka automatiserade spaminskick",
           "Utvecklade användargränssnittet med Tailwind CSS och shadcn/ui"
         ],
         "technologyCategories": {
           "frontend": "Frontend",
           "database-auth": "Backend"
-        }
+        },
+        "status": "Avslutad 2026-11"
       }
     }
   },

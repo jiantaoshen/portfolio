@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 type LocalizedProject = {
   title: string;
+  status: string;
   description: string;
   highlights?: string[];
   technologyCategories: Record<string, string>;
@@ -46,7 +47,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
                 <div className={cn("flex min-w-0 flex-col p-5", groups.length && "lg:border-r-2 lg:border-muted-foreground/30")}>
                   <div className="flex flex-wrap items-center gap-3">
                     <h3 className="text-(length:--project-heading-size) font-bold text-foreground">{project.title}</h3>
-                    {shared.status && <Badge variant="outline" className="font-mono text-xs">{shared.status}</Badge>}
+                    {project.status && <Badge variant="outline" className="font-mono text-xs">{project.status}</Badge>}
                   </div>
 
                   <p className="mt-4 text-(length:--project-body-size) leading-relaxed text-muted-foreground">
@@ -68,12 +69,12 @@ export default async function Projects({ locale }: { locale: Locale }) {
                     <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-6">
                       {shared.liveUrl && (
                         <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
-                          {common("buttons.liveDemo")} <span aria-hidden="true">↗</span>
+                          {common("buttons.liveDemo")}
                         </a>
                       )}
                       {shared.githubUrl && (
                         <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-                          {common("buttons.github")} <span aria-hidden="true">↗</span>
+                          {common("buttons.github")}
                         </a>
                       )}
                     </div>

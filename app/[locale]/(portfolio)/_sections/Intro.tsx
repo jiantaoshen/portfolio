@@ -39,12 +39,11 @@ export default async function Intro({ locale }: IntroProps) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            buttonVariants({ variant: "outline", size: "xl" }),
+            buttonVariants({ variant: "default", size: "xl" }),
             "w-full sm:w-auto",
           )}
         >
           {common("buttons.github")}
-          <span aria-hidden="true">↗</span>
         </a>
 
         <a
@@ -52,12 +51,11 @@ export default async function Intro({ locale }: IntroProps) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            buttonVariants({ variant: "outline", size: "xl" }),
+            buttonVariants({ variant: "default", size: "xl" }),
             "w-full sm:w-auto",
           )}
         >
           {common("buttons.linkedin")}
-          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>

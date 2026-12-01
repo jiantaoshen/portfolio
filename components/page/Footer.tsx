@@ -34,17 +34,6 @@ export default async function Footer({ locale }: FooterProps) {
           />
         </Link>
 
-        {/* Social links */}
-        <nav className="flex flex-wrap items-center gap-5" aria-label="Social links">
-          <a href="https://github.com/jiantaoshen" target="_blank" rel="noopener noreferrer" className="inline-flex text-(length:--footer-link-size) font-medium gap-1  transition-colors hover:text-primary">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/jiantaoshen" target="_blank" rel="noopener noreferrer" className="inline-flex text-(length:--footer-link-size) font-medium gap-1 transition-colors hover:text-primary">
-            LinkedIn <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-
         {/* Copyright notice */}
         <p className=" text-(length:--footer-copy-size) leading-relaxed">
           © {year} Jiantao Shen. {common("rights")}

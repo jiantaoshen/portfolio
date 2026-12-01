@@ -9,19 +9,33 @@
   "projects": {
     "title": "Experience",
     "items": {
+      "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
+        "title": "Full-Stack Internship at Code & Co, Malmö",
+        "description": "During my internship, I collaborate with two other developers under the guidance of our mentor to build a web application for a client. We develop and implement features based on client needs and project requirements. My primary responsibility is designing and developing an admin dashboard with a focus on functionality, usability, performance, and secure data access.",
+        "highlights": [
+          "Implementing CRUD operations using the Supabase API for efficient data management",
+          "Implementing search, filtering, and pagination to optimize data retrieval and reduce unnecessary data loading",
+          "Configuring Row Level Security (RLS) policies in Supabase to restrict unauthorized data access and modifications"
+        ],
+        "technologyCategories": {
+          "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
+          "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
+        },
+        "status": "On-going"
+      },
       "price-watch": {
-        "title": "Frontend Developer Internship at Code & Co",
+        "title": "Frontend Developer Internship at Code & Co, Malmö",
         "description": "During my internship, I collaborated with another developer under the guidance of our mentor to build a website for an association. We worked closely with the client to understand their needs and implemented features based on the project requirements.",
         "highlights": [
           "Integrated Hygraph as a headless CMS for dynamic content management.",
-          "Implemented a contact form using the SendGrid Email API.",
-          "Used honeypot techniques to prevent automated spam submissions.",
+          "Implemented a contact form using the SendGrid Email API with honeypot-based spam protection.",
           "Developed a consistent user interface using Tailwind CSS and reusable components from shadcn/ui."
         ],
         "technologyCategories": {
           "frontend": "Frontend",
-          "database-auth": "Database"
-        }
+          "database-auth": "Backend"
+        },
+        "status": "Completed 2026-11"
       }
     }
   },

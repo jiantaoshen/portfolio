@@ -1,6 +1,6 @@
 # Developer Portfolio (Updated 2026 Oct)
 ## Overview
-This is a multilingual personal portfolio and a lightweight, Git-based content management system. It supports English, Swedish, and Chinese through localized routes and content. Structured profile content such as About, Projects, Skills, and Education is maintained in multilingual JSON files, which are stored on GitHub and used as the single source of truth[^1].
+This is a multilingual personal portfolio and a lightweight, Git-based content management system. It supports English and Swedish through localized routes and content. Structured profile content such as About, Projects, Skills, and Education is maintained in multilingual JSON files, which are stored on GitHub and used as the single source of truth[^1].
 
 The project provides a local Dashboard for directly editing the underlying JSON source files.
 

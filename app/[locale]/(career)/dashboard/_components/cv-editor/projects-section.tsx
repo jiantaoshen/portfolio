@@ -169,10 +169,10 @@ function ProjectEditor({
 
         <Field label={t("projects.fields.status")}>
           <Input
-            value={project.status}
+            value={localized.status}
             placeholder={t("projects.placeholders.status")}
             onChange={(event) =>
-              onProjectChange({ ...project, status: event.target.value })
+              onLocalizedChange({ ...localized, status: event.target.value })
             }
           />
         </Field>

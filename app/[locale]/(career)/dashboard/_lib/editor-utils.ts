@@ -46,13 +46,13 @@ export const blankLanguage = (): AboutLanguageItem => ({
 export const blankLocalizedProject = (): AboutProject => ({
   title: "",
   description: "",
+  status: "",
   highlights: [],
   technologyCategories: {},
 });
 
 export const blankSharedProject = (): SharedProject => ({
   id: newTempId("project"),
-  status: "Live",
   githubUrl: "",
   liveUrl: "",
   technologyGroups: [],
