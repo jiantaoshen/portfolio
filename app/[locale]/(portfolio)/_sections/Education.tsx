@@ -65,7 +65,7 @@ export default async function Education({ locale }: EducationProps) {
                     href={item.thesisUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-primary transition-colors hover:text-foreground"
+                    className="font-semibold text-primary transition-colors shadow-primary shadow-md border-border hover:text-primary-foreground hover:bg-primary"
                   >
                     {item.thesis}
                   </a>
