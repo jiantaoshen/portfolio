@@ -24,25 +24,7 @@
       "id": "database",
       "items": [
         "PostgreSQL",
-        "SQLite"
-      ]
-    },
-    {
-      "id": "ai",
-      "items": [
-        "Python",
-        "Ollama",
-        "Machine Learning",
-        "AI"
-      ]
-    },
-    {
-      "id": "skill_1e6c38db-def3-46dd-83d5-e36012eeea12",
-      "items": [
-        "Vercel",
-        "GitHub",
-        "Docker",
-        "CICD (GitHub Action)"
+        "SQL"
       ]
     }
   ]

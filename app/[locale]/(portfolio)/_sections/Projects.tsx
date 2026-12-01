@@ -57,7 +57,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
                     <ul className="mt-5 space-y-2 text-(length:--project-body-size) text-foreground/80">
                       {project.highlights.map((item) => (
                         <li key={item} className="flex gap-2">
-                          <span className="font-bold text-primary" aria-hidden="true">✓</span>
+                          <span className="font-bold text-primary" aria-hidden="true">*</span>
                           <span>{item}</span>
                         </li>
                       ))}

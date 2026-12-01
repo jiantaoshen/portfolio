@@ -6,7 +6,7 @@ The project provides a local Dashboard for directly editing the underlying JSON 
 
 ## Problem
 
-A multilingual portfolio contains several types of content that need to remain well organized and easy to maintain. In this project, both the CV content and the UI/CMS interface text are available in English, Swedish, and Chinese.
+A multilingual portfolio contains several types of content that need to remain well organized and easy to maintain. In this project, both the CV content and the UI/CMS interface text are available in English and Swedish.
 
 The goal of this project is
 
@@ -109,7 +109,6 @@ Portfolio:
 ```text
 http://localhost:3000/en
 http://localhost:3000/sv
-http://localhost:3000/zh
 ```
 
 Local dashboard:
@@ -117,7 +116,6 @@ Local dashboard:
 ```text
 http://localhost:3000/en/dashboard
 http://localhost:3000/sv/dashboard
-http://localhost:3000/zh/dashboard
 ```
 
 ## Build

@@ -5,7 +5,6 @@ export const routing =
     locales: [
       "en",
       "sv",
-      "zh",
     ],
 
     defaultLocale: "sv",

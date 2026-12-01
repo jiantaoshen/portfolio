@@ -1,4 +1,4 @@
-export const locales = ["en", "sv", "zh"] as const;
+export const locales = ["en", "sv"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -10,11 +10,7 @@ export const localeMeta = {
   sv: {
     label: "Svenska",
     shortLabel: "SV",
-  },
-  zh: {
-    label: "中文",
-    shortLabel: "中文",
-  },
+  }
 } satisfies Record<
   Locale,
   {

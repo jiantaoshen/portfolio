@@ -4,41 +4,23 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Full stack developer with an M.Sc. in Robotics, interested in building reliable products that turn complex systems and AI capabilities into practical software."
+    "description": "Junior full stack developer with an M.Sc. in Robotics."
   },
   "projects": {
-    "title": "Projects",
+    "title": "Experience",
     "items": {
       "price-watch": {
-        "title": "Price Watch",
-        "description": "PriceWatch is a local price-tracking app. It monitors product prices, shows price history, and sends email alerts when a new best price meets your target. The website and scraper share one SQLite database, so the scraper can run even when the website is closed.",
+        "title": "Frontend Developer Internship at Code & Co",
+        "description": "During my internship, I collaborated with another developer under the guidance of our mentor to build a website for an association. We worked closely with the client to understand their needs and implemented features based on the project requirements.",
         "highlights": [
-          "Multi-source price tracking with normalized unit comparison",
-          "Price history",
-          "Suspicious scrape review",
-          "Email alerts"
+          "Integrated Hygraph as a headless CMS for dynamic content management.",
+          "Implemented a contact form using the SendGrid Email API.",
+          "Used honeypot techniques to prevent automated spam submissions.",
+          "Developed a consistent user interface using Tailwind CSS and reusable components from shadcn/ui."
         ],
         "technologyCategories": {
           "frontend": "Frontend",
-          "database-auth": "Database",
-          "project-tech_001bb19c-f579-4fd2-87b8-8be7d787ac24": "Automation"
-        }
-      },
-      "project_b23afe49-7a88-4277-835b-9b4f3cc44e53": {
-        "title": "AI Avatar",
-        "description": "A local-first AI Avatar system combining local language models, character expressions and gestures, speech synthesis, and persistent conversation storage in a visual-novel-style interactive interface.",
-        "highlights": [
-          "Local Qwen inference with structured emotion and gesture decisions",
-          "Local CosyVoice3 speech synthesis with reference voice support",
-          "Deterministic C# control for avatar state, motion policy, and TTS behavior",
-          "SQLite persistence for conversations, messages, and LLM / TTS telemetry"
-        ],
-        "technologyCategories": {
-          "project-tech_2d87933e-b57d-4ff9-a908-c1d244f793bd": "Frontend",
-          "project-tech_05d94088-229c-4cfb-a87e-aa743e78978e": "Backend",
-          "project-tech_64dab826-1e5a-42e5-a90d-2f58cd299156": "Database",
-          "project-tech_74a5e990-457e-4b89-8514-bc63abd308a4": "Local AI",
-          "project-tech_f2ab73ad-d25d-4dd8-8e47-621cbbc0ad6c": "Voice"
+          "database-auth": "Database"
         }
       }
     }
@@ -48,9 +30,7 @@
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
-      "database": "Database",
-      "ai": "AI",
-      "skill_1e6c38db-def3-46dd-83d5-e36012eeea12": "DevOps"
+      "database": "Database"
     }
   },
   "education": {
