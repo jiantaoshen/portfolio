@@ -8,10 +8,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { blankEducation, move, type Updater } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
-import type { AboutContent, AboutEducationItem } from "@/lib/types";
+import {
+  blankEducation,
+  move,
+  newId,
+  type CvDraft,
+  type EducationDraftItem,
+  type Updater,
+} from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 
-import { DeleteButton, SortableCard } from "./editor-fields";
+import { DeleteButton, ReorderableCard } from "./editor-fields";
 
 export function EducationSection({
   locale,
@@ -19,15 +25,20 @@ export function EducationSection({
   setDraft,
 }: {
   locale: string;
-  draft: AboutContent;
-  setDraft: (updater: Updater<AboutContent>) => void;
+  draft: CvDraft;
+  setDraft: (updater: Updater<CvDraft>) => void;
 }) {
   const t = useTranslations("dashboard");
 
-  const patchEducation = (items: AboutEducationItem[]) =>
+  const patchEducation = (
+    updateItems: (items: EducationDraftItem[]) => EducationDraftItem[],
+  ) =>
     setDraft((current) => ({
       ...current,
-      education: { ...current.education, items },
+      education: {
+        ...current.education,
+        items: updateItems(current.education.items),
+      },
     }));
 
   return (
@@ -38,9 +49,10 @@ export function EducationSection({
           type="button"
           variant="outline"
           size="sm"
-          onClick={() =>
-            patchEducation([...draft.education.items, blankEducation()])
-          }
+          onClick={() => {
+            const item = { ...blankEducation(), editorId: newId("education") };
+            patchEducation((items) => [...items, item]);
+          }}
         >
           <Plus className="mr-2 size-4" />
           {t("cv.education.add")}
@@ -63,24 +75,23 @@ export function EducationSection({
         <div className="space-y-4">
           {draft.education.items.map((item, index) => (
             <EducationEditor
-              key={`${locale}-education-${index}`}
+              key={`${locale}-${item.editorId}`}
               index={index}
+              count={draft.education.items.length}
               item={item}
               onMove={(from, to) =>
-                patchEducation(move(draft.education.items, from, to))
+                patchEducation((items) => move(items, from, to))
               }
               onChange={(next) =>
-                patchEducation(
-                  draft.education.items.map((entry, itemIndex) =>
-                    itemIndex === index ? next : entry,
+                patchEducation((items) =>
+                  items.map((entry) =>
+                    entry.editorId === item.editorId ? next : entry,
                   ),
                 )
               }
               onDelete={() =>
-                patchEducation(
-                  draft.education.items.filter(
-                    (_, itemIndex) => itemIndex !== index,
-                  ),
+                patchEducation((items) =>
+                  items.filter((entry) => entry.editorId !== item.editorId),
                 )
               }
             />
@@ -94,21 +105,28 @@ export function EducationSection({
 function EducationEditor({
   item,
   index,
+  count,
   onMove,
   onChange,
   onDelete,
 }: {
-  item: AboutEducationItem;
+  item: EducationDraftItem;
   index: number;
+  count: number;
   onMove: (from: number, to: number) => void;
-  onChange: (next: AboutEducationItem) => void;
+  onChange: (next: EducationDraftItem) => void;
   onDelete: () => void;
 }) {
   const t = useTranslations("dashboard");
 
   return (
-    <SortableCard group="education" index={index} onMove={onMove}>
-      <CardContent className="grid gap-4 p-4 pr-12 md:grid-cols-2">
+    <ReorderableCard
+      title={item.degree.trim() || item.school}
+      index={index}
+      count={count}
+      onMove={onMove}
+    >
+      <CardContent className="grid gap-4 md:grid-cols-2">
         <Field label={t("cv.education.period")}>
           <Input
             value={item.period}
@@ -158,6 +176,6 @@ function EducationEditor({
           <DeleteButton label={t("cv.education.delete")} onClick={onDelete} />
         </div>
       </CardContent>
-    </SortableCard>
+    </ReorderableCard>
   );
 }

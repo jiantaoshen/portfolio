@@ -12,6 +12,11 @@
   "contentLanguage": {
     "label": "Innehållsspråk"
   },
+  "card": {
+    "untitled": "Namnlös post",
+    "moveUp": "Flytta upp {title}",
+    "moveDown": "Flytta ner {title}"
+  },
   "actions": {
     "saving": "Sparar...",
     "delete": "Ta bort",

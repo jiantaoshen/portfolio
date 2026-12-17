@@ -12,6 +12,11 @@
   "contentLanguage": {
     "label": "Content language"
   },
+  "card": {
+    "untitled": "Untitled item",
+    "moveUp": "Move {title} up",
+    "moveDown": "Move {title} down"
+  },
   "actions": {
     "saving": "Saving...",
     "delete": "Delete",

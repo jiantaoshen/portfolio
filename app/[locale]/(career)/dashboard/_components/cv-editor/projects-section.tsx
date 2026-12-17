@@ -21,7 +21,7 @@ import type {
   SharedProjects,
 } from "@/lib/types";
 
-import { DeleteButton, ListField, SortableCard } from "./editor-fields";
+import { DeleteButton, ListField, ReorderableCard } from "./editor-fields";
 
 export function ProjectsSection({
   draft,
@@ -69,6 +69,7 @@ export function ProjectsSection({
             <ProjectEditor
               key={project.id}
               index={index}
+              count={projectDraft.items.length}
               project={project}
               localized={
                 draft.projects.items[project.id] ?? blankLocalizedProject()
@@ -112,6 +113,7 @@ function ProjectEditor({
   project,
   localized,
   index,
+  count,
   onMove,
   onProjectChange,
   onLocalizedChange,
@@ -120,6 +122,7 @@ function ProjectEditor({
   project: SharedProject;
   localized: AboutProject;
   index: number;
+  count: number;
   onMove: (from: number, to: number) => void;
   onProjectChange: (next: SharedProject) => void;
   onLocalizedChange: (next: AboutProject) => void;
@@ -156,8 +159,13 @@ function ProjectEditor({
   };
 
   return (
-    <SortableCard group="projects" index={index} onMove={onMove}>
-      <CardContent className="grid gap-4 p-4 pr-12 md:grid-cols-2">
+    <ReorderableCard
+      title={localized.title}
+      index={index}
+      count={count}
+      onMove={onMove}
+    >
+      <CardContent className="grid gap-4 md:grid-cols-2">
         <Field label={t("projects.fields.title")}>
           <Input
             value={localized.title}
@@ -289,6 +297,6 @@ function ProjectEditor({
           <DeleteButton label={t("actions.delete")} onClick={onDelete} />
         </div>
       </CardContent>
-    </SortableCard>
+    </ReorderableCard>
   );
 }

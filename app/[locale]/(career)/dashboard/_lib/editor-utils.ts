@@ -1,4 +1,5 @@
 import type {
+  AboutContent,
   AboutEducationItem,
   AboutLanguageItem,
   AboutProject,
@@ -7,6 +8,13 @@ import type {
 } from "@/lib/types";
 
 export type Updater<T> = T | ((current: T) => T);
+
+export type EducationDraftItem = AboutEducationItem & { editorId?: string };
+export type CvDraft = Omit<AboutContent, "education"> & {
+  education: Omit<AboutContent["education"], "items"> & {
+    items: EducationDraftItem[];
+  };
+};
 
 export function move<T>(items: T[], from: number, to: number) {
   if (

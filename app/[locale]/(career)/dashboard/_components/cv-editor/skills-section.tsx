@@ -14,7 +14,7 @@ import type {
   SharedSkills,
 } from "@/lib/types";
 
-import { ListField, SortableCard } from "./editor-fields";
+import { ListField, ReorderableCard } from "./editor-fields";
 
 export function SkillsSection({
   draft,
@@ -62,6 +62,7 @@ export function SkillsSection({
             <SkillGroupEditor
               key={group.id}
               index={index}
+              count={skillDraft.items.length}
               group={group}
               title={draft.skills.categories[group.id] ?? ""}
               onMove={(from, to) =>
@@ -102,6 +103,7 @@ export function SkillsSection({
 function SkillGroupEditor({
   group,
   index,
+  count,
   title,
   onMove,
   onTitleChange,
@@ -110,6 +112,7 @@ function SkillGroupEditor({
 }: {
   group: SharedSkillGroup;
   index: number;
+  count: number;
   title: string;
   onMove: (from: number, to: number) => void;
   onTitleChange: (title: string) => void;
@@ -119,8 +122,13 @@ function SkillGroupEditor({
   const t = useTranslations("dashboard");
 
   return (
-    <SortableCard group="skills" index={index} onMove={onMove}>
-      <CardContent className="space-y-3 p-4 pr-12">
+    <ReorderableCard
+      title={title}
+      index={index}
+      count={count}
+      onMove={onMove}
+    >
+      <CardContent className="space-y-3">
         <div className="flex items-center gap-2">
           <Input
             value={title}
@@ -145,6 +153,6 @@ function SkillGroupEditor({
           onChange={(items) => onChange({ ...group, items })}
         />
       </CardContent>
-    </SortableCard>
+    </ReorderableCard>
   );
 }

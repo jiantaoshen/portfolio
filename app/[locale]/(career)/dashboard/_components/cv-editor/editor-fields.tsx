@@ -1,61 +1,89 @@
 "use client";
 
-import {
-  useState,
-  type ChangeEvent,
-  type DragEvent,
-  type ReactNode,
-} from "react";
-import { GripVertical, Trash2 } from "lucide-react";
+import { useState, type ChangeEvent, type ReactNode } from "react";
+import { ArrowDown, ArrowUp, ChevronDown, Trash2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { Field } from "@/app/[locale]/(career)/dashboard/_components/field";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { parseCommaList, parseLineList } from "@/lib/text";
 
-export function SortableCard({
-  group,
+export function ReorderableCard({
+  title,
   index,
+  count,
   onMove,
   children,
 }: {
-  group: string;
+  title: string;
   index: number;
+  count: number;
   onMove: (from: number, to: number) => void;
   children: ReactNode;
 }) {
-  const drop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const [sourceGroup, sourceIndex] = event.dataTransfer
-      .getData("text/plain")
-      .split(":");
-
-    if (sourceGroup === group) onMove(Number(sourceIndex), index);
-  };
+  const t = useTranslations("dashboard.card");
+  const heading = title.trim() || t("untitled");
+  const moveUpLabel = t("moveUp", { title: heading });
+  const moveDownLabel = t("moveDown", { title: heading });
 
   return (
-    <Card
-      className="relative bg-background"
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={drop}
-    >
-      <button
-        type="button"
-        draggable
-        title="Drag to reorder"
-        aria-label="Drag to reorder"
-        onDragStart={(event) => {
-          event.dataTransfer.effectAllowed = "move";
-          event.dataTransfer.setData("text/plain", `${group}:${index}`);
-        }}
-        className="absolute right-3 top-3 z-10 cursor-grab rounded-md p-1.5 text-muted-foreground hover:bg-foreground/5 hover:text-foreground active:cursor-grabbing"
-      >
-        <GripVertical className="size-4" />
-      </button>
-      {children}
-    </Card>
+    <Collapsible defaultOpen>
+      <Card className="bg-background">
+        <CardHeader className="flex items-center gap-2">
+          <CollapsibleTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="group min-w-0 flex-1 justify-start text-left font-semibold"
+              />
+            }
+          >
+            <ChevronDown
+              aria-hidden="true"
+              className="size-4 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none"
+            />
+            <span className="truncate">{heading}</span>
+          </CollapsibleTrigger>
+
+          <div className="flex shrink-0 gap-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={moveUpLabel}
+              title={moveUpLabel}
+              disabled={index === 0}
+              onClick={() => onMove(index, index - 1)}
+            >
+              <ArrowUp aria-hidden="true" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={moveDownLabel}
+              title={moveDownLabel}
+              disabled={index === count - 1}
+              onClick={() => onMove(index, index + 1)}
+            >
+              <ArrowDown aria-hidden="true" />
+            </Button>
+          </div>
+        </CardHeader>
+
+        <CollapsibleContent>{children}</CollapsibleContent>
+      </Card>
+    </Collapsible>
   );
 }
 

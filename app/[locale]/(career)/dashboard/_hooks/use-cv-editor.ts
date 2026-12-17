@@ -9,6 +9,7 @@ import {
   clone,
   newId,
   newTempId,
+  type CvDraft,
   type Updater,
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 import type { Locale } from "@/i18n/routing";
@@ -22,7 +23,16 @@ export function useCvEditor(initialLocale: Locale) {
   const { data, actions, saving } = useCareerWorkspace();
 
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const [drafts, setDrafts] = useState(() => clone(data.about));
+  const [drafts, setDrafts] = useState<Record<Locale, CvDraft>>(() => {
+    const initialDrafts: Record<Locale, CvDraft> = clone(data.about);
+    for (const draft of Object.values(initialDrafts)) {
+      draft.education.items = draft.education.items.map((item, index) => ({
+        ...item,
+        editorId: `education-${index}`,
+      }));
+    }
+    return initialDrafts;
+  });
   const [skillDrafts, setSkillDrafts] = useState<Record<Locale, SharedSkills>>(
     () =>
       Object.fromEntries(
@@ -48,7 +58,7 @@ export function useCvEditor(initialLocale: Locale) {
   const skillDraft = skillDrafts[locale];
   const projectDraft = projectDrafts[locale];
 
-  const setDraft = (updater: Updater<AboutContent>) =>
+  const setDraft = (updater: Updater<CvDraft>) =>
     setDrafts((current) => ({
       ...current,
       [locale]: clone(
@@ -132,6 +142,14 @@ export function useCvEditor(initialLocale: Locale) {
   const save = async () => {
     let nextAbout: AboutContent = {
       ...clone(draft),
+      education: {
+        ...draft.education,
+        items: draft.education.items.map((item) => {
+          const content = { ...item };
+          delete content.editorId;
+          return content;
+        }),
+      },
       languages: {
         ...draft.languages,
         items: draft.languages.items.map((item) =>
@@ -221,7 +239,16 @@ export function useCvEditor(initialLocale: Locale) {
 
     setDrafts((current) => ({
       ...current,
-      [locale]: clone(saved.about),
+      [locale]: {
+        ...clone(saved.about),
+        education: {
+          ...saved.about.education,
+          items: saved.about.education.items.map((item, index) => ({
+            ...item,
+            editorId: draft.education.items[index].editorId,
+          })),
+        },
+      },
     }));
 
     setSkillDrafts((current) =>
