@@ -88,63 +88,83 @@ function ProjectCard({
   const groups = shared.technologyGroups
     .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
     .filter((group) => group.title && group.items.length);
+  const hasLinks = Boolean(shared.liveUrl || shared.githubUrl);
+  const hasSummary = Boolean(project.description) || hasLinks;
+  const hasTechnologies = groups.length > 0;
+  const hasDetails = hasSummary || hasTechnologies;
 
   return (
-    <Card className="overflow-hidden p-0">
-      <div className={cn("grid", groups.length && "lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,.95fr)]")}>
-        <div className={cn("flex min-w-0 flex-col p-5", groups.length && "lg:border-r-2 lg:border-muted-foreground/30")}>
-          <div className="flex flex-wrap items-center gap-3">
-            <Heading className="p-0! text-(length:--project-heading-size)! font-bold! text-foreground">{project.title}</Heading>
-            <Badge variant="outline" className="font-mono text-xs">
-              {shared.startDate && (
-                <>
-                  <time dateTime={shared.startDate}>{shared.startDate}</time>
-                  {" – "}
-                </>
-              )}
-              {shared.endDate ? (
-                <time dateTime={shared.endDate}>{shared.endDate}</time>
-              ) : (
-                presentLabel
-              )}
-            </Badge>
-          </div>
-
-          {project.description && (
-            <p className="mt-4 text-(length:--project-body-size) leading-relaxed whitespace-pre-line text-muted-foreground">
-              {project.description}
-            </p>
+    <Card className="@container/project gap-0 p-0">
+      <header
+        className={cn(
+          "flex flex-wrap items-center justify-center gap-x-3 gap-y-2 p-5 text-center",
+          hasDetails && "border-b border-border/30",
+        )}
+      >
+        <Heading className="min-w-0 p-0! text-(length:--project-heading-size)! font-bold! text-foreground">
+          {project.title}
+        </Heading>
+        <Badge variant="outline" className="font-mono text-xs">
+          {shared.startDate && (
+            <>
+              <time dateTime={shared.startDate}>{shared.startDate}</time>
+              {" - "}
+            </>
           )}
+          {shared.endDate ? (
+            <time dateTime={shared.endDate}>{shared.endDate}</time>
+          ) : (
+            presentLabel
+          )}
+        </Badge>
+      </header>
 
-          {(shared.liveUrl || shared.githubUrl) && (
-            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-6">
-              {shared.liveUrl && (
-                <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
-                  {liveDemoLabel}
-                </a>
+      {hasDetails && (
+        <div className={cn("grid", hasSummary && hasTechnologies && "@lg/project:grid-cols-2")}>
+          {hasSummary && (
+            <div className="flex min-w-0 flex-col gap-4 p-5">
+              {project.description && (
+                <p className="text-(length:--project-body-size) leading-relaxed whitespace-pre-line text-muted-foreground">
+                  {project.description}
+                </p>
               )}
-              {shared.githubUrl && (
-                <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-                  {githubLabel}
-                </a>
+
+              {hasLinks && (
+                <div className="mt-auto flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  {shared.liveUrl && (
+                    <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
+                      {liveDemoLabel}
+                    </a>
+                  )}
+                  {shared.githubUrl && (
+                    <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
+                      {githubLabel}
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           )}
-        </div>
 
-        {!!groups.length && (
-          <div className="space-y-5 p-5">
-            {groups.map((group) => (
-              <div key={group.id}>
-                <TechnologyHeading className="p-1 text-sm font-semibold text-foreground sm:text-base">
-                  {group.title}
-                </TechnologyHeading>
-                <TechList items={group.items} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+          {hasTechnologies && (
+            <div
+              className={cn(
+                "min-w-0 space-y-4 p-5",
+                hasSummary && "border-t border-border/30 @lg/project:border-l @lg/project:border-t-0",
+              )}
+            >
+              {groups.map((group) => (
+                <div key={group.id} className="space-y-2">
+                  <TechnologyHeading className="p-0! text-sm font-semibold text-foreground sm:text-base">
+                    {group.title}
+                  </TechnologyHeading>
+                  <TechList items={group.items} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </Card>
   );
 }
