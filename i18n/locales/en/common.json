@@ -1,10 +1,11 @@
 {
   "buttons": {
-    "linkedin": "Linkedin",
+    "linkedin": "LinkedIn",
     "github": "GitHub",
     "liveDemo": "Live Demo",
     "viewProjects": "View Projects"
   },
+  "socialLinks": "Social links",
   "language": {
     "english": "English",
     "swedish": "Svenska"
