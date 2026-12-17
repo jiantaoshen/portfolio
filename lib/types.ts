@@ -7,6 +7,7 @@ export type SharedSkillGroup = {
 
 export type SharedSkills = {
   items: SharedSkillGroup[];
+  languagesPosition?: number;
 };
 
 export type SharedProjectTechnologyGroup = {
@@ -70,6 +71,7 @@ export type AboutContent = {
   languages: {
     title: string;
     items: AboutLanguageItem[];
+    hidden?: boolean;
   };
   education: {
     title: string;

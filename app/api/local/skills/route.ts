@@ -4,6 +4,7 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 
 import type { SharedSkills } from "@/lib/types";
+import { writeLocalContent } from "@/server/local-content";
 
 export const runtime = "nodejs";
 
@@ -27,11 +28,19 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Invalid skills payload." }, { status: 400 });
   }
 
+  const { languagesPosition } = content;
+  if (
+    languagesPosition !== undefined &&
+    (!Number.isInteger(languagesPosition) || languagesPosition < 0 || languagesPosition > content.items.length)
+  ) {
+    return NextResponse.json({ error: "Invalid language category position." }, { status: 400 });
+  }
+
   const filePath = path.join(process.cwd(), "i18n", "shared", "skills.json");
 
   try {
     await fs.mkdir(path.dirname(filePath), { recursive: true });
-    await fs.writeFile(filePath, `${JSON.stringify(content, null, 2)}\n`, "utf8");
+    await writeLocalContent(filePath, content);
     return NextResponse.json(content);
   } catch (error) {
     console.error("Failed to save shared Skills:", error);

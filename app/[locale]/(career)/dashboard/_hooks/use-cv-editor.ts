@@ -13,6 +13,7 @@ import {
   type Updater,
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 import type { Locale } from "@/i18n/routing";
+import { getSkillGroups, withSkillOrder } from "@/lib/skills";
 import type {
   AboutContent,
   SharedProjects,
@@ -122,10 +123,9 @@ export function useCvEditor(initialLocale: Locale) {
   };
 
   const removeSkill = (id: string) => {
-    setSkillsDraft((current) => ({
-      ...current,
-      items: current.items.filter((item) => item.id !== id),
-    }));
+    setSkillsDraft((current) =>
+      withSkillOrder(current, getSkillGroups(current, true).filter((group) => group?.id !== id)),
+    );
     setDraft((current) => {
       const categories = { ...current.skills.categories };
       delete categories[id];
@@ -154,6 +154,7 @@ export function useCvEditor(initialLocale: Locale) {
 
     const skillIdMap = new Map<string, string>();
     const nextSkills: SharedSkills = {
+      ...skillDraft,
       items: skillDraft.items.map((group) => {
         if (!group.id.startsWith("tmp_")) return group;
         const id = newId("skill");
@@ -204,6 +205,7 @@ export function useCvEditor(initialLocale: Locale) {
         (Object.keys(current) as Locale[]).map((key) => [
           key,
           {
+            ...saved.skills,
             items: [
               ...clone(saved.skills.items),
               ...(key === locale

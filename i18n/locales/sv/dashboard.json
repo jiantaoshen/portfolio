@@ -58,13 +58,10 @@
     },
     "sectionTitle": "Sektionsrubrik",
     "languages": {
-      "title": "Språk",
-      "add": "Lägg till språk",
-      "name": "Språk",
-      "namePlaceholder": "Engelska",
-      "proficiency": "Nivå",
-      "proficiencyPlaceholder": "B2 / Modersmål",
-      "delete": "Ta bort språk"
+      "items": "Språk (kommaseparerade)",
+      "itemsPlaceholder": "Kinesiska, Engelska, Svenska",
+      "hide": "Dölj språk",
+      "show": "Visa språk"
     }
   },
   "projects": {

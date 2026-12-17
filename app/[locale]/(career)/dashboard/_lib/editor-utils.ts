@@ -1,7 +1,6 @@
 import type {
   AboutContent,
   AboutEducationItem,
-  AboutLanguageItem,
   AboutProject,
   SharedProject,
   SharedProjectTechnologyGroup,
@@ -43,12 +42,6 @@ export const blankEducation = (): AboutEducationItem => ({
   description: "",
   thesis: "",
   thesisUrl: "",
-});
-
-export const blankLanguage = (): AboutLanguageItem => ({
-  id: newTempId("lang"),
-  name: "",
-  proficiency: "",
 });
 
 export const blankLocalizedProject = (): AboutProject => ({

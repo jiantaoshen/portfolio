@@ -13,7 +13,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
-import { parseCommaList } from "@/lib/text";
 
 export function ReorderableCard({
   title,
@@ -86,6 +85,9 @@ export function ReorderableCard({
   );
 }
 
+const parseCommaList = (value: string) =>
+  value.split(",").map((item) => item.trim()).filter(Boolean);
+
 export function ListField({
   label,
   items,
@@ -102,6 +104,7 @@ export function ListField({
   const [editing, setEditing] = useState(false);
 
   const props = {
+    "aria-label": label,
     value: editing ? text : value,
     placeholder,
     onFocus: () => {

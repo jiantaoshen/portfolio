@@ -58,13 +58,10 @@
     },
     "sectionTitle": "Section title",
     "languages": {
-      "title": "Languages",
-      "add": "Add language",
-      "name": "Language",
-      "namePlaceholder": "English",
-      "proficiency": "Proficiency",
-      "proficiencyPlaceholder": "B2 / Native",
-      "delete": "Delete language"
+      "items": "Languages (comma separated)",
+      "itemsPlaceholder": "Chinese, English, Swedish",
+      "hide": "Hide languages",
+      "show": "Show languages"
     }
   },
   "projects": {

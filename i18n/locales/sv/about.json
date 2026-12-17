@@ -16,15 +16,7 @@
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
         }
-      },
-      "project_9644d37c-55f2-456f-8f02-fe80e96b5d56": {
-        "title": "",
-        "description": "",
-        "technologyCategories": {}
       }
-    },
-    "sectionTitles": {
-      "project-section_2237e095-b687-498f-9201-0fc054519558": "Hobby"
     }
   },
   "skills": {
@@ -42,7 +34,7 @@
         "period": "Mars 2026 - December 2026",
         "degree": "Programmerare AI (IT-påbyggnadsutbildning)",
         "school": "Lexicon AB, Malmö · Distans",
-        "description": "Utvecklade kunskaper inom webbutveckling med React och C# samt användning av AI och Ollama.\n\nPraktik: Arbetar som webbutvecklare med utveckling, driftsättning och underhåll av webbsidor."
+        "description": "Utvecklade kunskaper inom webbutveckling.\n\nPraktik: Arbetar som webbutvecklare med utveckling, driftsättning och underhåll av webbsidor."
       },
       {
         "period": "September 2019 - Juli 2024",
@@ -58,19 +50,17 @@
     "title": "Språk",
     "items": [
       {
-        "id": "chinese",
-        "name": "Kinesiska",
-        "proficiency": "Modersmål"
-      },
-      {
-        "id": "english",
-        "name": "Engelska",
-        "proficiency": "B2"
-      },
-      {
         "id": "swedish",
         "name": "Svenska",
         "proficiency": "B2"
+      },
+      {
+        "id": "lang_4256b230-5059-4cfd-b3aa-df44fdc38813",
+        "name": "Engelska"
+      },
+      {
+        "id": "lang_3b55d978-4e6b-4e5c-9f48-b7958feb66ca",
+        "name": "Kinesiska"
       }
     ]
   }
