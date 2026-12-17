@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 
 import { localContentApi } from "@/lib/api";
+import { hasValidProjectDates } from "@/lib/projects";
 import type {
   AboutByLocale,
   AboutContent,
@@ -10,6 +12,8 @@ import type {
   SharedSkills,
 } from "@/lib/types";
 
+import { blankLocalizedProject } from "../_lib/editor-utils";
+
 const clone = <T,>(value: T): T => structuredClone(value);
 
 export function useCareerData(
@@ -17,6 +21,7 @@ export function useCareerData(
   initialSkills: SharedSkills,
   initialProjects: SharedProjects,
 ) {
+  const t = useTranslations("dashboard.errors");
   const [data, setData] = useState<CareerSnapshot>(() =>
     clone({ about: initialAbout, skills: initialSkills, projects: initialProjects }),
   );
@@ -59,18 +64,32 @@ export function useCareerData(
     setSaving(true);
 
     try {
+      if (projects.items.some((project) => !hasValidProjectDates(project))) {
+        throw new Error(t("invalidProjectDates"));
+      }
+
+      const sectionIds = new Set(projects.sectionIds ?? []);
+      const sectionTitles = Object.fromEntries(
+        Object.entries(content.projects.sectionTitles ?? {}).filter(
+          ([id, title]) => sectionIds.has(id) && title.trim(),
+        ),
+      );
+      const nextProjects: SharedProjects = {
+        ...projects,
+        items: projects.items.map((project) =>
+          project.sectionId && !sectionIds.has(project.sectionId)
+            ? { ...project, sectionId: undefined }
+            : project,
+        ),
+      };
+
       const skillCategories = Object.fromEntries(
         skills.items.map(({ id }) => [id, content.skills.categories[id] ?? ""]),
       );
 
       const projectItems = Object.fromEntries(
         projects.items.map((project) => {
-          const localized = content.projects.items[project.id] ?? {
-            title: "",
-            description: "",
-            highlights: [],
-            technologyCategories: {},
-          };
+          const localized = content.projects.items[project.id] ?? blankLocalizedProject();
           const technologyCategories = Object.fromEntries(
             project.technologyGroups.map(({ id }) => [id, localized.technologyCategories[id] ?? ""]),
           );
@@ -80,14 +99,18 @@ export function useCareerData(
 
       const nextAbout: AboutContent = {
         ...content,
-        projects: { ...content.projects, items: projectItems },
+        projects: {
+          ...content.projects,
+          sectionTitles: Object.keys(sectionTitles).length ? sectionTitles : undefined,
+          items: projectItems,
+        },
         skills: { ...content.skills, categories: skillCategories },
       };
 
       const [savedAbout, savedSkills, savedProjects] = await Promise.all([
         localContentApi.updateAbout(locale, nextAbout),
         localContentApi.updateSkills(skills),
-        localContentApi.updateProjects(projects),
+        localContentApi.updateProjects(nextProjects),
       ]);
 
       patchLocal((current) => ({

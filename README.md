@@ -32,7 +32,7 @@ The Portfolio is therefore now centered around:
 - About -> Who I am
 - Skills -> What technologies I use and learn
 - Projects -> What I have built
-- Live Demo -> What the project currently looks like
+- Live -> What the project currently looks like
 - GitHub -> Source code, technical documentation, and development history
 - LinkedIn -> Professional writing and communication
 

@@ -1,12 +1,19 @@
 import type {
+  AboutContent,
   AboutEducationItem,
-  AboutLanguageItem,
   AboutProject,
   SharedProject,
   SharedProjectTechnologyGroup,
 } from "@/lib/types";
 
 export type Updater<T> = T | ((current: T) => T);
+
+export type EducationDraftItem = AboutEducationItem & { editorId?: string };
+export type CvDraft = Omit<AboutContent, "education"> & {
+  education: Omit<AboutContent["education"], "items"> & {
+    items: EducationDraftItem[];
+  };
+};
 
 export function move<T>(items: T[], from: number, to: number) {
   if (
@@ -37,28 +44,20 @@ export const blankEducation = (): AboutEducationItem => ({
   thesisUrl: "",
 });
 
-export const blankLanguage = (): AboutLanguageItem => ({
-  id: newTempId("lang"),
-  name: "",
-  proficiency: "",
-});
-
 export const blankLocalizedProject = (): AboutProject => ({
   title: "",
   description: "",
-  status: "",
-  highlights: [],
   technologyCategories: {},
 });
 
 export const blankSharedProject = (): SharedProject => ({
-  id: newTempId("project"),
+  id: newId("project"),
   githubUrl: "",
   liveUrl: "",
   technologyGroups: [],
 });
 
 export const blankTechnologyGroup = (): SharedProjectTechnologyGroup => ({
-  id: newTempId("project-tech"),
+  id: newId("project-tech"),
   items: [],
 });

@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 
 import { EducationSection } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/education-section";
 import { IntroductionSection } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/introduction-section";
-import { LanguagesSection } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/languages-section";
 import { ProjectsSection } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/projects-section";
 import { SaveBar } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/save-bar";
 import { SkillsSection } from "@/app/[locale]/(career)/dashboard/_components/cv-editor/skills-section";
@@ -31,8 +30,10 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
       <ProjectsSection
         draft={editor.draft}
         projectDraft={editor.projectDraft}
+        otherSectionTitles={editor.otherProjectSectionTitles}
         setDraft={editor.setDraft}
         setProjectsDraft={editor.setProjectsDraft}
+        addProjectSection={editor.addProjectSection}
         addProject={editor.addProject}
         removeProject={editor.removeProject}
       />
@@ -44,11 +45,6 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
         setSkillsDraft={editor.setSkillsDraft}
         addSkill={editor.addSkill}
         removeSkill={editor.removeSkill}
-      />
-
-      <LanguagesSection
-        draft={editor.draft}
-        setDraft={editor.setDraft}
       />
 
       <EducationSection

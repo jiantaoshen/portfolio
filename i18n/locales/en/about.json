@@ -10,33 +10,31 @@
     "title": "Experience",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
-        "title": "Full-Stack Internship at Code & Co, Malmö",
-        "description": "During my internship, I collaborate with two other developers under the guidance of our mentor to build a web application for a client. We develop and implement features based on client needs and project requirements. My primary responsibility is designing and developing an admin dashboard with a focus on functionality, usability, performance, and secure data access.",
-        "highlights": [
-          "Implementing CRUD operations using the Supabase API for efficient data management",
-          "Implementing search, filtering, and pagination to optimize data retrieval and reduce unnecessary data loading",
-          "Configuring Row Level Security (RLS) policies in Supabase to restrict unauthorized data access and modifications"
-        ],
+        "title": "Full-Stack Developer Intern at Code & Co, Malmö",
+        "description": "Under a mentor's guidance, two colleagues and I developed two websites based on client requirements.\n1. We developed and deployed a marketing website using Next.js and Hygraph, hosted on Vercel (live link available)\n2. We developed a Hemnet-style property listing website using Supabase (not deployed)",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
-        },
-        "status": "On-going"
+        }
       },
-      "price-watch": {
-        "title": "Frontend Developer Internship at Code & Co, Malmö",
-        "description": "During my internship, I collaborated with another developer under the guidance of our mentor to build a website for an association. We worked closely with the client to understand their needs and implemented features based on the project requirements.",
-        "highlights": [
-          "Integrated Hygraph as a headless CMS for dynamic content management.",
-          "Implemented a contact form using the SendGrid Email API with honeypot-based spam protection.",
-          "Developed a consistent user interface using Tailwind CSS and reusable components from shadcn/ui."
-        ],
+      "timewarp-eskilstuna": {
+        "title": "Website for the Timewarp Eskilstuna Gaming Association",
+        "description": "Built a promotional website on the cPanel platform, customized parts of the site with HTML and CSS, and deployed it to a Swedish web host.",
+        "technologyCategories": {
+          "frontend": "Frontend"
+        }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev – Personal portfolio",
+        "description": "Built a bilingual portfolio to showcase my projects and experience. A custom dashboard saves content changes to JSON files and only allows editing during local development. \nDashboard: https://jiantao.dev/en/dashboard",
         "technologyCategories": {
           "frontend": "Frontend",
-          "database-auth": "Backend"
-        },
-        "status": "Completed 2026-11"
+          "content-deployment": "Content and deployment"
+        }
       }
+    },
+    "sectionTitles": {
+      "hobby": "Hobby Projects"
     }
   },
   "skills": {
@@ -54,7 +52,7 @@
         "period": "March 2026 - December 2026",
         "degree": "Programmer AI (IT extension training)",
         "school": "Lexicon AB, Malmö · Remote",
-        "description": "Developed skills in web development using React and C#, as well as experience with AI and Ollama.\n\nInternship: Working as a web developer, responsible for the development, deployment, and maintenance of websites.\n"
+        "description": "Developed skills in web development.\n\nInternship: Working as a web developer, responsible for the development, deployment, and maintenance of websites."
       },
       {
         "period": "September 2019 - July 2024",

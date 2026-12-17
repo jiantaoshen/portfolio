@@ -12,6 +12,11 @@
   "contentLanguage": {
     "label": "Innehållsspråk"
   },
+  "card": {
+    "untitled": "Namnlös post",
+    "moveUp": "Flytta upp {title}",
+    "moveDown": "Flytta ner {title}"
+  },
   "actions": {
     "saving": "Sparar...",
     "delete": "Ta bort",
@@ -21,7 +26,8 @@
   },
   "errors": {
     "loadFailed": "Det gick inte att läsa in innehållet.",
-    "saveFailed": "Det gick inte att spara:"
+    "saveFailed": "Det gick inte att spara:",
+    "invalidProjectDates": "Ange giltiga projektdatum. Slutdatumet får inte vara före startdatumet."
   },
   "cv": {
     "title": "CV",
@@ -52,29 +58,29 @@
     },
     "sectionTitle": "Sektionsrubrik",
     "languages": {
-      "title": "Språk",
-      "add": "Lägg till språk",
-      "name": "Språk",
-      "namePlaceholder": "Engelska",
-      "proficiency": "Nivå",
-      "proficiencyPlaceholder": "B2 / Modersmål",
-      "delete": "Ta bort språk"
+      "items": "Språk (kommaseparerade)",
+      "itemsPlaceholder": "Kinesiska, Engelska, Svenska",
+      "hide": "Dölj språk",
+      "show": "Visa språk"
     }
   },
   "projects": {
     "title": "Projekt",
+    "newSection": "Ny projektsektion",
+    "sectionName": "Sektionsnamn",
+    "untitledSection": "Namnlös projektsektion",
+    "generalSection": "Allmänna projekt",
+    "projectSection": "Projektsektion",
+    "deleteSection": "Ta bort tom sektion",
     "fields": {
       "title": "Titel",
-      "status": "Projektstatus",
-      "summary": "Beskrivning / sammanfattning",
+      "startDate": "Startdatum",
+      "endDate": "Slutdatum (lämna tomt för nu)",
+      "summary": "Kort beskrivning",
       "technologies": "Tekniker (kommaseparerade)",
       "githubUrl": "GitHub-URL",
       "liveUrl": "Live-URL"
     },
-    "placeholders": {
-      "status": "Live"
-    },
-    "highlights": "Höjdpunkter · en per rad",
     "technologyCategories": "Teknikkategorier",
     "addCategory": "Lägg till kategori",
     "category": "Kategori",

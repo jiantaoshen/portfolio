@@ -1,11 +1,17 @@
-import { getAboutContent } from "@/server/about-content";
+import { getAboutContent, getProjectsContent, getSkillsContent } from "@/server/about-content";
 import { CareerWorkspace } from "@/app/[locale]/(career)/dashboard/workspace";
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [about, projects, skills] = await Promise.all([
+    getAboutContent(),
+    getProjectsContent(),
+    getSkillsContent(),
+  ]);
+
   return (
-    <CareerWorkspace initialAbout={getAboutContent()}>
+    <CareerWorkspace initialAbout={about} initialProjects={projects} initialSkills={skills}>
       {children}
     </CareerWorkspace>
   );

@@ -7,14 +7,14 @@ import { Field } from "@/app/[locale]/(career)/dashboard/_components/field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { move, type Updater } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
+import { move, newId, type Updater } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
+import { getSkillGroups, withSkillOrder } from "@/lib/skills";
 import type {
   AboutContent,
-  SharedSkillGroup,
   SharedSkills,
 } from "@/lib/types";
 
-import { ListField, SortableCard } from "./editor-fields";
+import { ListField, ReorderableCard } from "./editor-fields";
 
 export function SkillsSection({
   draft,
@@ -32,16 +32,52 @@ export function SkillsSection({
   removeSkill: (id: string) => void;
 }) {
   const t = useTranslations("dashboard");
+  const { languages } = draft;
+  const showLanguages = !languages.hidden;
+  const groups = getSkillGroups(skillDraft, showLanguages);
+
+  const moveGroup = (from: number, to: number) =>
+    setSkillsDraft((current) =>
+      withSkillOrder(current, move(getSkillGroups(current, showLanguages), from, to)),
+    );
+
+  const updateLanguages = (updates: Partial<AboutContent["languages"]>) =>
+    setDraft((current) => ({
+      ...current,
+      languages: { ...current.languages, ...updates },
+    }));
+
+  const updateLanguageNames = (names: string[]) => {
+    const existing = new Map(languages.items.map((item) => [item.name.trim(), item]));
+    updateLanguages({
+      items: [...new Set(names)].map((name) => {
+        const item = existing.get(name);
+        return item ? { ...item, name } : { id: newId("lang"), name };
+      }),
+    });
+  };
 
   return (
     <Card>
       <CardHeader className="gap-4 sm:flex-row sm:items-end sm:justify-between">
         <CardTitle>{t("cv.skills.title")}</CardTitle>
 
-        <Button type="button" variant="outline" size="sm" onClick={addSkill}>
-          <Plus className="mr-2 size-4" />
-          {t("cv.skills.addCategory")}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={addSkill}>
+            <Plus className="mr-2 size-4" />
+            {t("cv.skills.addCategory")}
+          </Button>
+          {!showLanguages && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => updateLanguages({ hidden: undefined })}
+            >
+              {t("cv.languages.show")}
+            </Button>
+          )}
+        </div>
       </CardHeader>
 
       <CardContent className="space-y-4">
@@ -58,18 +94,14 @@ export function SkillsSection({
         </Field>
 
         <div className="space-y-4">
-          {skillDraft.items.map((group, index) => (
+          {groups.map((group, index) => group ? (
             <SkillGroupEditor
-              key={group.id}
+              key={`skill-${group.id}`}
               index={index}
-              group={group}
+              count={groups.length}
+              items={group.items}
               title={draft.skills.categories[group.id] ?? ""}
-              onMove={(from, to) =>
-                setSkillsDraft((current) => ({
-                  ...current,
-                  items: move(current.items, from, to),
-                }))
-              }
+              onMove={moveGroup}
               onTitleChange={(title) =>
                 setDraft((current) => ({
                   ...current,
@@ -82,15 +114,30 @@ export function SkillsSection({
                   },
                 }))
               }
-              onChange={(next) =>
+              onChange={(items) =>
                 setSkillsDraft((current) => ({
                   ...current,
                   items: current.items.map((item) =>
-                    item.id === group.id ? next : item,
+                    item.id === group.id ? { ...item, items } : item,
                   ),
                 }))
               }
               onDelete={() => removeSkill(group.id)}
+            />
+          ) : (
+            <SkillGroupEditor
+              key="languages"
+              index={index}
+              count={groups.length}
+              items={languages.items.map(({ name }) => name).filter((name) => name.trim())}
+              title={languages.title}
+              listLabel={t("cv.languages.items")}
+              listPlaceholder={t("cv.languages.itemsPlaceholder")}
+              deleteLabel={t("cv.languages.hide")}
+              onMove={moveGroup}
+              onTitleChange={(title) => updateLanguages({ title })}
+              onChange={updateLanguageNames}
+              onDelete={() => updateLanguages({ hidden: true })}
             />
           ))}
         </div>
@@ -100,27 +147,40 @@ export function SkillsSection({
 }
 
 function SkillGroupEditor({
-  group,
+  items,
   index,
+  count,
   title,
+  listLabel,
+  listPlaceholder,
+  deleteLabel,
   onMove,
   onTitleChange,
   onChange,
   onDelete,
 }: {
-  group: SharedSkillGroup;
+  items: string[];
   index: number;
+  count: number;
   title: string;
+  listLabel?: string;
+  listPlaceholder?: string;
+  deleteLabel?: string;
   onMove: (from: number, to: number) => void;
   onTitleChange: (title: string) => void;
-  onChange: (next: SharedSkillGroup) => void;
+  onChange: (items: string[]) => void;
   onDelete: () => void;
 }) {
   const t = useTranslations("dashboard");
 
   return (
-    <SortableCard group="skills" index={index} onMove={onMove}>
-      <CardContent className="space-y-3 p-4 pr-12">
+    <ReorderableCard
+      title={title}
+      index={index}
+      count={count}
+      onMove={onMove}
+    >
+      <CardContent className="space-y-3">
         <div className="flex items-center gap-2">
           <Input
             value={title}
@@ -131,7 +191,7 @@ function SkillGroupEditor({
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={t("cv.skills.deleteCategory")}
+            aria-label={deleteLabel ?? t("cv.skills.deleteCategory")}
             onClick={onDelete}
           >
             <Trash2 className="size-4" />
@@ -139,12 +199,12 @@ function SkillGroupEditor({
         </div>
 
         <ListField
-          label={t("cv.skills.technologies")}
-          items={group.items}
-          placeholder={t("cv.skills.technologiesPlaceholder")}
-          onChange={(items) => onChange({ ...group, items })}
+          label={listLabel ?? t("cv.skills.technologies")}
+          items={items}
+          placeholder={listPlaceholder ?? t("cv.skills.technologiesPlaceholder")}
+          onChange={onChange}
         />
       </CardContent>
-    </SortableCard>
+    </ReorderableCard>
   );
 }

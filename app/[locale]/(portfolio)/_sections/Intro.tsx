@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/routing";
+import { socialLinks } from "@/lib/social-links";
 import { cn } from "@/lib/utils";
 
 interface IntroProps {
@@ -34,29 +35,20 @@ export default async function Intro({ locale }: IntroProps) {
       </p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap min-[1920px]:mt-9 min-[1920px]:gap-3.5">
-        <a
-          href="https://github.com/jiantaoshen"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            buttonVariants({ variant: "default", size: "xl" }),
-            "w-full sm:w-auto",
-          )}
-        >
-          {common("buttons.github")}
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/jiantaoshen"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            buttonVariants({ variant: "default", size: "xl" }),
-            "w-full sm:w-auto",
-          )}
-        >
-          {common("buttons.linkedin")}
-        </a>
+        {socialLinks.map(({ id, href }) => (
+          <a
+            key={id}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({ variant: "default", size: "xl" }),
+              "w-full sm:w-auto",
+            )}
+          >
+            {common(`buttons.${id}`)}
+          </a>
+        ))}
       </div>
     </section>
   );

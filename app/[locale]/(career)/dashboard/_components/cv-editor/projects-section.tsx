@@ -14,6 +14,11 @@ import {
   move,
   type Updater,
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
+import {
+  getProjectSectionTitle,
+  groupProjects,
+  type ProjectSection,
+} from "@/lib/projects";
 import type {
   AboutContent,
   AboutProject,
@@ -21,88 +26,186 @@ import type {
   SharedProjects,
 } from "@/lib/types";
 
-import { DeleteButton, ListField, SortableCard } from "./editor-fields";
+import { DeleteButton, ListField, ReorderableCard } from "./editor-fields";
 
 export function ProjectsSection({
   draft,
   projectDraft,
+  otherSectionTitles,
   setDraft,
   setProjectsDraft,
+  addProjectSection,
   addProject,
   removeProject,
 }: {
   draft: AboutContent;
   projectDraft: SharedProjects;
+  otherSectionTitles: (Record<string, string> | undefined)[];
   setDraft: (updater: Updater<AboutContent>) => void;
   setProjectsDraft: (updater: Updater<SharedProjects>) => void;
-  addProject: () => void;
+  addProjectSection: () => void;
+  addProject: (sectionId?: string) => void;
   removeProject: (id: string) => void;
 }) {
   const t = useTranslations("dashboard");
+  const [mainSection, ...customSections] = groupProjects(projectDraft);
+  const sectionName = (id: string) =>
+    getProjectSectionTitle(id, draft.projects.sectionTitles, ...otherSectionTitles) ??
+    t("projects.untitledSection");
+  const sectionOptions = [
+    { id: "", title: t("projects.generalSection") },
+    ...customSections.map(({ id }) => ({ id, title: sectionName(id) })),
+  ];
+
+  const renderProjectList = (section: ProjectSection) =>
+    section.items.length > 0 && (
+      <div className="space-y-4">
+        {section.items.map((project, index) => (
+          <ProjectEditor
+            key={project.id}
+            index={index}
+            count={section.items.length}
+            sectionId={section.id}
+            sectionOptions={sectionOptions}
+            project={project}
+            localized={
+              draft.projects.items[project.id] ?? blankLocalizedProject()
+            }
+            onMove={(from, to) => {
+              const source = section.items[from].id;
+              const destination = section.items[to].id;
+              setProjectsDraft((current) => ({
+                ...current,
+                items: move(
+                  current.items,
+                  current.items.findIndex((item) => item.id === source),
+                  current.items.findIndex((item) => item.id === destination),
+                ),
+              }));
+            }}
+            onProjectChange={(next) =>
+              setProjectsDraft((current) => ({
+                ...current,
+                items: current.items.map((item) =>
+                  item.id === project.id ? next : item,
+                ),
+              }))
+            }
+            onLocalizedChange={(next) =>
+              setDraft((current) => ({
+                ...current,
+                projects: {
+                  ...current.projects,
+                  items: {
+                    ...current.projects.items,
+                    [project.id]: next,
+                  },
+                },
+              }))
+            }
+            onDelete={() => removeProject(project.id)}
+          />
+        ))}
+      </div>
+    );
 
   return (
     <Card>
-      <CardHeader className="gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-3">
         <CardTitle>{t("projects.title")}</CardTitle>
-
-        <Button type="button" variant="outline" size="sm" onClick={addProject}>
-          <Plus className="mr-2 size-4" />
-          {t("actions.newProject")}
+        <Button type="button" variant="outline" size="sm" onClick={addProjectSection}>
+          <Plus aria-hidden="true" />
+          {t("projects.newSection")}
         </Button>
       </CardHeader>
 
       <CardContent className="space-y-4">
-        <Field label={t("cv.sectionTitle")}>
-          <Input
-            value={draft.projects.title}
-            onChange={(event) =>
-              setDraft((current) => ({
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <Field label={t("cv.sectionTitle")}>
+              <Input
+                aria-label={t("cv.sectionTitle")}
+                value={draft.projects.title}
+                onChange={(event) =>
+                  setDraft((current) => ({
+                    ...current,
+                    projects: { ...current.projects, title: event.target.value },
+                  }))
+                }
+              />
+            </Field>
+          </div>
+          <Button type="button" variant="outline" size="sm" onClick={() => addProject()}>
+            <Plus aria-hidden="true" />
+            {t("actions.newProject")}
+          </Button>
+        </div>
+
+        {renderProjectList(mainSection)}
+
+        {customSections.map((section, index) => (
+          <ReorderableCard
+            key={section.id}
+            title={sectionName(section.id)}
+            index={index}
+            count={customSections.length}
+            onMove={(from, to) =>
+              setProjectsDraft((current) => ({
                 ...current,
-                projects: { ...current.projects, title: event.target.value },
+                sectionIds: move(current.sectionIds ?? [], from, to),
               }))
             }
-          />
-        </Field>
+          >
+            <CardContent className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <Field label={t("projects.sectionName")}>
+                    <Input
+                      aria-label={t("projects.sectionName")}
+                      value={draft.projects.sectionTitles?.[section.id] ?? ""}
+                      onChange={(event) => {
+                        const name = event.target.value;
+                        setDraft((current) => ({
+                          ...current,
+                          projects: {
+                            ...current.projects,
+                            sectionTitles: {
+                              ...current.projects.sectionTitles,
+                              [section.id]: name,
+                            },
+                          },
+                        }));
+                      }}
+                    />
+                  </Field>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => addProject(section.id)}
+                >
+                  <Plus aria-hidden="true" />
+                  {t("actions.newProject")}
+                </Button>
+              </div>
 
-        <div className="space-y-4">
-          {projectDraft.items.map((project, index) => (
-            <ProjectEditor
-              key={project.id}
-              index={index}
-              project={project}
-              localized={
-                draft.projects.items[project.id] ?? blankLocalizedProject()
-              }
-              onMove={(from, to) =>
-                setProjectsDraft((current) => ({
-                  ...current,
-                  items: move(current.items, from, to),
-                }))
-              }
-              onProjectChange={(next) =>
-                setProjectsDraft((current) => ({
-                  ...current,
-                  items: current.items.map((item) =>
-                    item.id === project.id ? next : item,
-                  ),
-                }))
-              }
-              onLocalizedChange={(next) =>
-                setDraft((current) => ({
-                  ...current,
-                  projects: {
-                    ...current.projects,
-                    items: {
-                      ...current.projects.items,
-                      [project.id]: next,
-                    },
-                  },
-                }))
-              }
-              onDelete={() => removeProject(project.id)}
-            />
-          ))}
-        </div>
+              {renderProjectList(section)}
+
+              {section.items.length === 0 && (
+                <DeleteButton
+                  label={t("projects.deleteSection")}
+                  onClick={() =>
+                    setProjectsDraft((current) => ({
+                      ...current,
+                      sectionIds: current.sectionIds?.filter((id) => id !== section.id),
+                    }))
+                  }
+                />
+              )}
+            </CardContent>
+          </ReorderableCard>
+        ))}
       </CardContent>
     </Card>
   );
@@ -111,7 +214,10 @@ export function ProjectsSection({
 function ProjectEditor({
   project,
   localized,
+  sectionId,
+  sectionOptions,
   index,
+  count,
   onMove,
   onProjectChange,
   onLocalizedChange,
@@ -119,7 +225,10 @@ function ProjectEditor({
 }: {
   project: SharedProject;
   localized: AboutProject;
+  sectionId: string;
+  sectionOptions: { id: string; title: string }[];
   index: number;
+  count: number;
   onMove: (from: number, to: number) => void;
   onProjectChange: (next: SharedProject) => void;
   onLocalizedChange: (next: AboutProject) => void;
@@ -156,31 +265,76 @@ function ProjectEditor({
   };
 
   return (
-    <SortableCard group="projects" index={index} onMove={onMove}>
-      <CardContent className="grid gap-4 p-4 pr-12 md:grid-cols-2">
-        <Field label={t("projects.fields.title")}>
-          <Input
-            value={localized.title}
-            onChange={(event) =>
-              onLocalizedChange({ ...localized, title: event.target.value })
-            }
-          />
-        </Field>
+    <ReorderableCard
+      title={localized.title}
+      index={index}
+      count={count}
+      onMove={onMove}
+    >
+      <CardContent className="grid gap-4 md:grid-cols-2">
+        {sectionOptions.length > 1 && (
+          <div className="md:col-span-2">
+            <Field label={t("projects.projectSection")}>
+              <select
+                aria-label={t("projects.projectSection")}
+                className="h-(--ui-input-height) w-full rounded-lg border border-input bg-background px-(--ui-input-padding-x) text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-[length:var(--ui-input-font-size)]"
+                value={sectionId}
+                onChange={(event) =>
+                  onProjectChange({ ...project, sectionId: event.target.value || undefined })
+                }
+              >
+                {sectionOptions.map(({ id, title }) => (
+                  <option key={id} value={id}>
+                    {title}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+        )}
 
-        <Field label={t("projects.fields.status")}>
-          <Input
-            value={localized.status}
-            placeholder={t("projects.placeholders.status")}
-            onChange={(event) =>
-              onLocalizedChange({ ...localized, status: event.target.value })
-            }
-          />
-        </Field>
+        <div className="md:col-span-2">
+          <Field label={t("projects.fields.title")}>
+            <Input
+              value={localized.title}
+              onChange={(event) =>
+                onLocalizedChange({ ...localized, title: event.target.value })
+              }
+            />
+          </Field>
+        </div>
+
+        <div className="grid grid-cols-2 items-end gap-2 sm:gap-4 md:col-span-2">
+          <Field label={t("projects.fields.startDate")}>
+            <Input
+              type="date"
+              aria-label={t("projects.fields.startDate")}
+              value={project.startDate ?? ""}
+              max={project.endDate || undefined}
+              onChange={(event) =>
+                onProjectChange({ ...project, startDate: event.target.value || undefined })
+              }
+            />
+          </Field>
+
+          <Field label={t("projects.fields.endDate")}>
+            <Input
+              type="date"
+              aria-label={t("projects.fields.endDate")}
+              value={project.endDate ?? ""}
+              min={project.startDate || undefined}
+              onChange={(event) =>
+                onProjectChange({ ...project, endDate: event.target.value || undefined })
+              }
+            />
+          </Field>
+        </div>
 
         <div className="md:col-span-2">
           <Field label={t("projects.fields.summary")}>
             <Textarea
               rows={3}
+              aria-label={t("projects.fields.summary")}
               value={localized.description}
               onChange={(event) =>
                 onLocalizedChange({
@@ -190,17 +344,6 @@ function ProjectEditor({
               }
             />
           </Field>
-        </div>
-
-        <div className="md:col-span-2">
-          <ListField
-            label={t("projects.highlights")}
-            lines
-            items={localized.highlights ?? []}
-            onChange={(highlights) =>
-              onLocalizedChange({ ...localized, highlights })
-            }
-          />
         </div>
 
         <div className="space-y-3 md:col-span-2">
@@ -289,6 +432,6 @@ function ProjectEditor({
           <DeleteButton label={t("actions.delete")} onClick={onDelete} />
         </div>
       </CardContent>
-    </SortableCard>
+    </ReorderableCard>
   );
 }

@@ -1,13 +1,17 @@
 {
   "buttons": {
-    "linkedin": "Linkedin",
+    "linkedin": "LinkedIn",
     "github": "GitHub",
-    "liveDemo": "Live Demo",
+    "liveDemo": "Live",
     "viewProjects": "Visa projekt"
   },
+  "socialLinks": "Sociala länkar",
   "language": {
     "english": "English",
     "swedish": "Svenska"
+  },
+  "dates": {
+    "present": "nu"
   },
   "rights": "Alla rättigheter förbehållna.",
   "notFound": {

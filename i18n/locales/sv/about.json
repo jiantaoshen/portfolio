@@ -10,33 +10,31 @@
     "title": "Erfarenhet",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
-        "title": "Fullstack utvecklare praktiken på Code & Co, Malmö",
-        "description": "Under min praktik utvecklar jag tillsammans med två andra utvecklare och med vägledning från vår mentor en webbapplikation åt en kund. Vi utgår från kundens behov och implementerar funktioner baserat på projektets krav. Mitt huvudsakliga ansvarsområde är att designa och utveckla en administrationspanel med fokus på funktionalitet, användarvänlighet, prestanda och säker åtkomst till data.",
-        "highlights": [
-          "Implementerar CRUD-operationer med Supabases API för effektiv datahantering.",
-          "Implementerar sökning, filtrering och paginering för att begränsa mängden data som hämtas åt gången.",
-          "Konfigurerar Row Level Security (RLS) i Supabase för att begränsa obehörig åtkomst och modifiering av data."
-        ],
+        "title": "Praktik som fullstackutvecklare på Code & Co, Malmö",
+        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser utifrån kundkrav.\n1. Vi utvecklade och driftsatte en marknadsföringssajt med Next.js och Hygraph på Vercel (Länken finns)\n2. Vi utvecklade en Hemnet-liknande bostadssajt med Supabase (ej driftsatt)",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
-          "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
-        },
-        "status": "Pågående"
+          "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
+        }
       },
-      "price-watch": {
-        "title": "Frontend utvecklare praktiken på Code & Co, Malmö",
-        "description": "Under min praktik utvecklade jag tillsammans med en annan utvecklare och med vägledning från vår mentor en webbplats åt en förening. Vi utgick från kundens behov och implementerade funktioner utifrån projektets krav.",
-        "highlights": [
-          "Integrerade Hygraph som headless CMS för dynamisk innehållshantering",
-          "Implementerade ett kontaktformulär med SendGrid Email API med honeypot-teknik för att motverka automatiserade spaminskick",
-          "Utvecklade användargränssnittet med Tailwind CSS och shadcn/ui"
-        ],
+      "timewarp-eskilstuna": {
+        "title": "Webbplats för Spelföreningen Timewarp Eskilstuna",
+        "description": "Byggde en marknadsföringssajt i webbplattformen cPanel, anpassade delar av sajten med HTML och CSS och publicerade den hos ett svenskt webbhotell.",
+        "technologyCategories": {
+          "frontend": "Frontend"
+        }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev – Personlig portfolio",
+        "description": "Byggde en tvåspråkig portfolio för att visa mina projekt och erfarenheter. Innehållet kan bara redigeras lokalt via en egen dashboard som sparar ändringarna i JSON-filer.\nDashboard: https://jiantao.dev/sv/dashboard",
         "technologyCategories": {
           "frontend": "Frontend",
-          "database-auth": "Backend"
-        },
-        "status": "Avslutad 2026-11"
+          "content-deployment": "Innehåll och drift"
+        }
       }
+    },
+    "sectionTitles": {
+      "hobby": "Hobbyprojekt"
     }
   },
   "skills": {
@@ -54,7 +52,7 @@
         "period": "Mars 2026 - December 2026",
         "degree": "Programmerare AI (IT-påbyggnadsutbildning)",
         "school": "Lexicon AB, Malmö · Distans",
-        "description": "Utvecklade kunskaper inom webbutveckling med React och C# samt användning av AI och Ollama.\n\nPraktik: Arbetar som webbutvecklare med utveckling, driftsättning och underhåll av webbsidor."
+        "description": "Utvecklade kunskaper inom webbutveckling.\n\nPraktik: Arbetar som webbutvecklare med utveckling, driftsättning och underhåll av webbsidor."
       },
       {
         "period": "September 2019 - Juli 2024",
@@ -70,19 +68,17 @@
     "title": "Språk",
     "items": [
       {
-        "id": "chinese",
-        "name": "Kinesiska",
-        "proficiency": "Modersmål"
-      },
-      {
-        "id": "english",
-        "name": "Engelska",
-        "proficiency": "B2"
-      },
-      {
         "id": "swedish",
         "name": "Svenska",
         "proficiency": "B2"
+      },
+      {
+        "id": "lang_4256b230-5059-4cfd-b3aa-df44fdc38813",
+        "name": "Engelska"
+      },
+      {
+        "id": "lang_3b55d978-4e6b-4e5c-9f48-b7958feb66ca",
+        "name": "Kinesiska"
       }
     ]
   }
