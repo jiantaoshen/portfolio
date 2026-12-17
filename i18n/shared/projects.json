@@ -2,7 +2,8 @@
   "items": [
     {
       "id": "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3",
-      "status": "Pågående",
+      "startDate": "2026-09-11",
+      "endDate": "2026-12-31",
       "githubUrl": "",
       "liveUrl": "",
       "technologyGroups": [
@@ -10,9 +11,9 @@
           "id": "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517",
           "items": [
             "Next.js",
-            "Typescript",
+            "TypeScript",
             "Tailwind CSS",
-            "Shadcn UI",
+            "shadcn/ui",
             "Vercel"
           ]
         },
@@ -21,30 +22,7 @@
           "items": [
             "Supabase",
             "PostgreSQL",
-            "SQL"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "price-watch",
-      "status": "Completed 2026-11",
-      "githubUrl": "",
-      "liveUrl": "",
-      "technologyGroups": [
-        {
-          "id": "frontend",
-          "items": [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "Shadcn UI",
-            "Vercel"
-          ]
-        },
-        {
-          "id": "database-auth",
-          "items": [
+            "SQL",
             "Hygraph",
             "SendGrid Email API"
           ]

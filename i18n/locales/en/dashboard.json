@@ -26,7 +26,8 @@
   },
   "errors": {
     "loadFailed": "Failed to load content.",
-    "saveFailed": "Save failed:"
+    "saveFailed": "Save failed:",
+    "invalidProjectDates": "Enter valid project dates. The end date must be on or after the start date."
   },
   "cv": {
     "title": "CV",
@@ -76,16 +77,13 @@
     "deleteSection": "Delete empty section",
     "fields": {
       "title": "Title",
-      "status": "Project status",
-      "summary": "Description / summary",
+      "startDate": "Start date",
+      "endDate": "End date (blank for present)",
+      "summary": "Short description",
       "technologies": "Technologies (comma separated)",
       "githubUrl": "GitHub URL",
       "liveUrl": "Live URL"
     },
-    "placeholders": {
-      "status": "Live"
-    },
-    "highlights": "Highlights · one per line",
     "technologyCategories": "Technology categories",
     "addCategory": "Add category",
     "category": "Category",

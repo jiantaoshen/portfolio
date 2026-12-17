@@ -54,8 +54,6 @@ export const blankLanguage = (): AboutLanguageItem => ({
 export const blankLocalizedProject = (): AboutProject => ({
   title: "",
   description: "",
-  status: "",
-  highlights: [],
   technologyCategories: {},
 });
 

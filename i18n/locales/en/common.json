@@ -9,6 +9,9 @@
     "english": "English",
     "swedish": "Svenska"
   },
+  "dates": {
+    "present": "present"
+  },
   "rights": "All rights reserved.",
   "notFound": {
     "title": "This page doesn't exist.",

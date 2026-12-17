@@ -26,7 +26,8 @@
   },
   "errors": {
     "loadFailed": "Det gick inte att läsa in innehållet.",
-    "saveFailed": "Det gick inte att spara:"
+    "saveFailed": "Det gick inte att spara:",
+    "invalidProjectDates": "Ange giltiga projektdatum. Slutdatumet får inte vara före startdatumet."
   },
   "cv": {
     "title": "CV",
@@ -76,16 +77,13 @@
     "deleteSection": "Ta bort tom sektion",
     "fields": {
       "title": "Titel",
-      "status": "Projektstatus",
-      "summary": "Beskrivning / sammanfattning",
+      "startDate": "Startdatum",
+      "endDate": "Slutdatum (lämna tomt för nu)",
+      "summary": "Kort beskrivning",
       "technologies": "Tekniker (kommaseparerade)",
       "githubUrl": "GitHub-URL",
       "liveUrl": "Live-URL"
     },
-    "placeholders": {
-      "status": "Live"
-    },
-    "highlights": "Höjdpunkter · en per rad",
     "technologyCategories": "Teknikkategorier",
     "addCategory": "Lägg till kategori",
     "category": "Kategori",

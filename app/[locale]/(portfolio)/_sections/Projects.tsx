@@ -22,6 +22,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
     .map(([, content]) => content.projects.sectionTitles);
   const liveDemoLabel = common("buttons.liveDemo");
   const githubLabel = common("buttons.github");
+  const presentLabel = common("dates.present");
 
   return (
     <section id="projects" aria-labelledby="projects-title">
@@ -56,6 +57,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
                   hasSectionHeading={Boolean(title)}
                   liveDemoLabel={liveDemoLabel}
                   githubLabel={githubLabel}
+                  presentLabel={presentLabel}
                 />
               ))}
             </section>
@@ -72,12 +74,14 @@ function ProjectCard({
   hasSectionHeading,
   liveDemoLabel,
   githubLabel,
+  presentLabel,
 }: {
   project: AboutProject;
   shared: SharedProject;
   hasSectionHeading: boolean;
   liveDemoLabel: string;
   githubLabel: string;
+  presentLabel: string;
 }) {
   const Heading = hasSectionHeading ? "h4" : "h3";
   const TechnologyHeading = hasSectionHeading ? "h5" : "h4";
@@ -91,22 +95,25 @@ function ProjectCard({
         <div className={cn("flex min-w-0 flex-col p-5", groups.length && "lg:border-r-2 lg:border-muted-foreground/30")}>
           <div className="flex flex-wrap items-center gap-3">
             <Heading className="p-0! text-(length:--project-heading-size)! font-bold! text-foreground">{project.title}</Heading>
-            {project.status && <Badge variant="outline" className="font-mono text-xs">{project.status}</Badge>}
+            <Badge variant="outline" className="font-mono text-xs">
+              {shared.startDate && (
+                <>
+                  <time dateTime={shared.startDate}>{shared.startDate}</time>
+                  {" – "}
+                </>
+              )}
+              {shared.endDate ? (
+                <time dateTime={shared.endDate}>{shared.endDate}</time>
+              ) : (
+                presentLabel
+              )}
+            </Badge>
           </div>
 
-          <p className="mt-4 text-(length:--project-body-size) leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
-
-          {!!project.highlights?.length && (
-            <ul className="mt-5 space-y-2 text-(length:--project-body-size) text-foreground/80">
-              {project.highlights.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="font-bold text-primary" aria-hidden="true">*</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          {project.description && (
+            <p className="mt-4 text-(length:--project-body-size) leading-relaxed whitespace-pre-line text-muted-foreground">
+              {project.description}
+            </p>
           )}
 
           {(shared.liveUrl || shared.githubUrl) && (

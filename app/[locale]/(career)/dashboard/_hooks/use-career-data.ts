@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 
 import { localContentApi } from "@/lib/api";
+import { hasValidProjectDates } from "@/lib/projects";
 import type {
   AboutByLocale,
   AboutContent,
@@ -10,6 +12,8 @@ import type {
   SharedSkills,
 } from "@/lib/types";
 
+import { blankLocalizedProject } from "../_lib/editor-utils";
+
 const clone = <T,>(value: T): T => structuredClone(value);
 
 export function useCareerData(
@@ -17,6 +21,7 @@ export function useCareerData(
   initialSkills: SharedSkills,
   initialProjects: SharedProjects,
 ) {
+  const t = useTranslations("dashboard.errors");
   const [data, setData] = useState<CareerSnapshot>(() =>
     clone({ about: initialAbout, skills: initialSkills, projects: initialProjects }),
   );
@@ -59,6 +64,10 @@ export function useCareerData(
     setSaving(true);
 
     try {
+      if (projects.items.some((project) => !hasValidProjectDates(project))) {
+        throw new Error(t("invalidProjectDates"));
+      }
+
       const sectionIds = new Set(projects.sectionIds ?? []);
       const sectionTitles = Object.fromEntries(
         Object.entries(content.projects.sectionTitles ?? {}).filter(
@@ -80,12 +89,7 @@ export function useCareerData(
 
       const projectItems = Object.fromEntries(
         projects.items.map((project) => {
-          const localized = content.projects.items[project.id] ?? {
-            title: "",
-            description: "",
-            highlights: [],
-            technologyCategories: {},
-          };
+          const localized = content.projects.items[project.id] ?? blankLocalizedProject();
           const technologyCategories = Object.fromEntries(
             project.technologyGroups.map(({ id }) => [id, localized.technologyCategories[id] ?? ""]),
           );

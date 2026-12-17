@@ -9,6 +9,9 @@
     "english": "English",
     "swedish": "Svenska"
   },
+  "dates": {
+    "present": "nu"
+  },
   "rights": "Alla rättigheter förbehållna.",
   "notFound": {
     "title": "Sidan kunde inte hittas.",

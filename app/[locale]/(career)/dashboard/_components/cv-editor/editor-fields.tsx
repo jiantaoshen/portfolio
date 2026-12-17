@@ -13,8 +13,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { parseCommaList, parseLineList } from "@/lib/text";
+import { parseCommaList } from "@/lib/text";
 
 export function ReorderableCard({
   title,
@@ -90,17 +89,15 @@ export function ReorderableCard({
 export function ListField({
   label,
   items,
-  lines,
   placeholder,
   onChange,
 }: {
   label: string;
   items: string[];
-  lines?: boolean;
   placeholder?: string;
   onChange: (items: string[]) => void;
 }) {
-  const value = items.join(lines ? "\n" : ", ");
+  const value = items.join(", ");
   const [text, setText] = useState(value);
   const [editing, setEditing] = useState(false);
 
@@ -112,15 +109,15 @@ export function ListField({
       setEditing(true);
     },
     onBlur: () => setEditing(false),
-    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    onChange: (event: ChangeEvent<HTMLInputElement>) => {
       setText(event.target.value);
-      onChange((lines ? parseLineList : parseCommaList)(event.target.value));
+      onChange(parseCommaList(event.target.value));
     },
   };
 
   return (
     <Field label={label}>
-      {lines ? <Textarea rows={4} {...props} /> : <Input {...props} />}
+      <Input {...props} />
     </Field>
   );
 }

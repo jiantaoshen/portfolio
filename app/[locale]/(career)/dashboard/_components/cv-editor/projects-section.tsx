@@ -293,29 +293,48 @@ function ProjectEditor({
           </div>
         )}
 
-        <Field label={t("projects.fields.title")}>
-          <Input
-            value={localized.title}
-            onChange={(event) =>
-              onLocalizedChange({ ...localized, title: event.target.value })
-            }
-          />
-        </Field>
+        <div className="md:col-span-2">
+          <Field label={t("projects.fields.title")}>
+            <Input
+              value={localized.title}
+              onChange={(event) =>
+                onLocalizedChange({ ...localized, title: event.target.value })
+              }
+            />
+          </Field>
+        </div>
 
-        <Field label={t("projects.fields.status")}>
-          <Input
-            value={localized.status}
-            placeholder={t("projects.placeholders.status")}
-            onChange={(event) =>
-              onLocalizedChange({ ...localized, status: event.target.value })
-            }
-          />
-        </Field>
+        <div className="grid grid-cols-2 items-end gap-2 sm:gap-4 md:col-span-2">
+          <Field label={t("projects.fields.startDate")}>
+            <Input
+              type="date"
+              aria-label={t("projects.fields.startDate")}
+              value={project.startDate ?? ""}
+              max={project.endDate || undefined}
+              onChange={(event) =>
+                onProjectChange({ ...project, startDate: event.target.value || undefined })
+              }
+            />
+          </Field>
+
+          <Field label={t("projects.fields.endDate")}>
+            <Input
+              type="date"
+              aria-label={t("projects.fields.endDate")}
+              value={project.endDate ?? ""}
+              min={project.startDate || undefined}
+              onChange={(event) =>
+                onProjectChange({ ...project, endDate: event.target.value || undefined })
+              }
+            />
+          </Field>
+        </div>
 
         <div className="md:col-span-2">
           <Field label={t("projects.fields.summary")}>
             <Textarea
               rows={3}
+              aria-label={t("projects.fields.summary")}
               value={localized.description}
               onChange={(event) =>
                 onLocalizedChange({
@@ -325,17 +344,6 @@ function ProjectEditor({
               }
             />
           </Field>
-        </div>
-
-        <div className="md:col-span-2">
-          <ListField
-            label={t("projects.highlights")}
-            lines
-            items={localized.highlights ?? []}
-            onChange={(highlights) =>
-              onLocalizedChange({ ...localized, highlights })
-            }
-          />
         </div>
 
         <div className="space-y-3 md:col-span-2">
