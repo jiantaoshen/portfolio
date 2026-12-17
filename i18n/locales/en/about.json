@@ -16,6 +16,13 @@
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
         }
+      },
+      "timewarp-eskilstuna": {
+        "title": "Website for the Timewarp Eskilstuna Gaming Association",
+        "description": "Built a promotional website on the cPanel platform, customized parts of the site with HTML and CSS, and deployed it to a Swedish web host.",
+        "technologyCategories": {
+          "frontend": "Frontend"
+        }
       }
     }
   },

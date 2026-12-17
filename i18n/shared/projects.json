@@ -28,6 +28,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "timewarp-eskilstuna",
+      "startDate": "2026-08-17",
+      "endDate": "2026-09-07",
+      "githubUrl": "",
+      "liveUrl": "",
+      "technologyGroups": [
+        {
+          "id": "frontend",
+          "items": [
+            "HTML",
+            "CSS"
+          ]
+        }
+      ]
     }
   ],
   "sectionIds": []

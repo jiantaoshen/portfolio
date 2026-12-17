@@ -16,6 +16,13 @@
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
         }
+      },
+      "timewarp-eskilstuna": {
+        "title": "Webbplats för Spelföreningen Timewarp Eskilstuna",
+        "description": "Byggde en marknadsföringssajt i webbplattformen cPanel, anpassade delar av sajten med HTML och CSS och publicerade den hos ett svenskt webbhotell.",
+        "technologyCategories": {
+          "frontend": "Frontend"
+        }
       }
     }
   },
