@@ -16,6 +16,7 @@ export type SharedProjectTechnologyGroup = {
 
 export type SharedProject = {
   id: string;
+  sectionId?: string;
   githubUrl: string;
   liveUrl: string;
   technologyGroups: SharedProjectTechnologyGroup[];
@@ -23,6 +24,7 @@ export type SharedProject = {
 
 export type SharedProjects = {
   items: SharedProject[];
+  sectionIds?: string[];
 };
 
 export type AboutProject = {
@@ -58,6 +60,7 @@ export type AboutContent = {
   };
   projects: {
     title: string;
+    sectionTitles?: Record<string, string>;
     items: Record<string, AboutProject>;
   };
   skills: {

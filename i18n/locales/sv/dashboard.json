@@ -68,6 +68,12 @@
   },
   "projects": {
     "title": "Projekt",
+    "newSection": "Ny projektsektion",
+    "sectionName": "Sektionsnamn",
+    "untitledSection": "Namnlös projektsektion",
+    "generalSection": "Allmänna projekt",
+    "projectSection": "Projektsektion",
+    "deleteSection": "Ta bort tom sektion",
     "fields": {
       "title": "Titel",
       "status": "Projektstatus",

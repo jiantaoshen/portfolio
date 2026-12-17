@@ -50,6 +50,16 @@
           ]
         }
       ]
+    },
+    {
+      "id": "project_9644d37c-55f2-456f-8f02-fe80e96b5d56",
+      "githubUrl": "",
+      "liveUrl": "",
+      "technologyGroups": [],
+      "sectionId": "project-section_2237e095-b687-498f-9201-0fc054519558"
     }
+  ],
+  "sectionIds": [
+    "project-section_2237e095-b687-498f-9201-0fc054519558"
   ]
 }

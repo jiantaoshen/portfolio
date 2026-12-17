@@ -31,8 +31,10 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
       <ProjectsSection
         draft={editor.draft}
         projectDraft={editor.projectDraft}
+        otherSectionTitles={editor.otherProjectSectionTitles}
         setDraft={editor.setDraft}
         setProjectsDraft={editor.setProjectsDraft}
+        addProjectSection={editor.addProjectSection}
         addProject={editor.addProject}
         removeProject={editor.removeProject}
       />

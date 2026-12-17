@@ -42,21 +42,15 @@ export function useCvEditor(initialLocale: Locale) {
         ]),
       ) as Record<Locale, SharedSkills>,
   );
-  const [projectDrafts, setProjectDrafts] = useState<
-    Record<Locale, SharedProjects>
-  >(
-    () =>
-      Object.fromEntries(
-        (Object.keys(data.about) as Locale[]).map((key) => [
-          key,
-          clone(data.projects),
-        ]),
-      ) as Record<Locale, SharedProjects>,
+  const [projectDraft, setProjectsDraft] = useState<SharedProjects>(
+    () => clone(data.projects),
   );
 
   const draft = drafts[locale];
   const skillDraft = skillDrafts[locale];
-  const projectDraft = projectDrafts[locale];
+  const otherProjectSectionTitles = Object.entries(drafts)
+    .filter(([key]) => key !== locale)
+    .map(([, draft]) => draft.projects.sectionTitles);
 
   const setDraft = (updater: Updater<CvDraft>) =>
     setDrafts((current) => ({
@@ -74,16 +68,16 @@ export function useCvEditor(initialLocale: Locale) {
       ),
     }));
 
-  const setProjectsDraft = (updater: Updater<SharedProjects>) =>
-    setProjectDrafts((current) => ({
+  const addProjectSection = () => {
+    const id = newId("project-section");
+    setProjectsDraft((current) => ({
       ...current,
-      [locale]: clone(
-        typeof updater === "function" ? updater(current[locale]) : updater,
-      ),
+      sectionIds: [...(current.sectionIds ?? []), id],
     }));
+  };
 
-  const addProject = () => {
-    const project = blankSharedProject();
+  const addProject = (sectionId?: string) => {
+    const project = { ...blankSharedProject(), sectionId: sectionId || undefined };
     setProjectsDraft((current) => ({
       ...current,
       items: [...current.items, project],
@@ -180,76 +174,30 @@ export function useCvEditor(initialLocale: Locale) {
       };
     }
 
-    const projectIdMap = new Map<string, string>();
-    const technologyIdMaps = new Map<string, Map<string, string>>();
-
-    const nextProjects: SharedProjects = {
-      items: projectDraft.items.map((project) => {
-        const oldProjectId = project.id;
-        const projectId = oldProjectId.startsWith("tmp_")
-          ? newId("project")
-          : oldProjectId;
-
-        if (projectId !== oldProjectId) {
-          projectIdMap.set(oldProjectId, projectId);
-        }
-
-        const technologyIdMap = new Map<string, string>();
-        const technologyGroups = project.technologyGroups.map((group) => {
-          if (!group.id.startsWith("tmp_")) return group;
-          const id = newId("project-tech");
-          technologyIdMap.set(group.id, id);
-          return { ...group, id };
-        });
-
-        technologyIdMaps.set(oldProjectId, technologyIdMap);
-        return { ...project, id: projectId, technologyGroups };
-      }),
-    };
-
-    const localizedProjects = Object.fromEntries(
-      projectDraft.items.map((project) => {
-        const id = projectIdMap.get(project.id) ?? project.id;
-        const localized =
-          nextAbout.projects.items[project.id] ?? blankLocalizedProject();
-        const technologyCategories = { ...localized.technologyCategories };
-
-        for (const [temporaryId, categoryId] of
-          technologyIdMaps.get(project.id) ?? []) {
-          technologyCategories[categoryId] =
-            technologyCategories[temporaryId] ?? "";
-          delete technologyCategories[temporaryId];
-        }
-
-        return [id, { ...localized, technologyCategories }];
-      }),
-    );
-
-    nextAbout = {
-      ...nextAbout,
-      projects: { ...nextAbout.projects, items: localizedProjects },
-    };
-
     const saved = await actions.saveCv(
       locale,
       nextAbout,
       nextSkills,
-      nextProjects,
+      projectDraft,
     );
 
-    setDrafts((current) => ({
-      ...current,
-      [locale]: {
-        ...clone(saved.about),
-        education: {
-          ...saved.about.education,
-          items: saved.about.education.items.map((item, index) => ({
-            ...item,
-            editorId: draft.education.items[index].editorId,
-          })),
+    setDrafts((current) => {
+      if (current[locale] !== draft) return current;
+
+      return {
+        ...current,
+        [locale]: {
+          ...clone(saved.about),
+          education: {
+            ...saved.about.education,
+            items: saved.about.education.items.map((item, index) => ({
+              ...item,
+              editorId: draft.education.items[index].editorId,
+            })),
+          },
         },
-      },
-    }));
+      };
+    });
 
     setSkillDrafts((current) =>
       Object.fromEntries(
@@ -268,24 +216,6 @@ export function useCvEditor(initialLocale: Locale) {
         ]),
       ) as Record<Locale, SharedSkills>,
     );
-
-    setProjectDrafts((current) =>
-      Object.fromEntries(
-        (Object.keys(current) as Locale[]).map((key) => [
-          key,
-          {
-            items: [
-              ...clone(saved.projects.items),
-              ...(key === locale
-                ? []
-                : current[key].items.filter((item) =>
-                    item.id.startsWith("tmp_"),
-                  )),
-            ],
-          },
-        ]),
-      ) as Record<Locale, SharedProjects>,
-    );
   };
 
   return {
@@ -294,9 +224,11 @@ export function useCvEditor(initialLocale: Locale) {
     draft,
     skillDraft,
     projectDraft,
+    otherProjectSectionTitles,
     setDraft,
     setSkillsDraft,
     setProjectsDraft,
+    addProjectSection,
     addProject,
     removeProject,
     addSkill,

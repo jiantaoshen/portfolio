@@ -1,4 +1,3 @@
-import fs from "node:fs/promises";
 import path from "node:path";
 
 import { hasLocale } from "next-intl";
@@ -6,6 +5,7 @@ import { NextResponse } from "next/server";
 
 import type { AboutContent } from "@/lib/types";
 import { routing } from "@/i18n/routing";
+import { writeLocalContent } from "@/server/local-content";
 
 export const runtime = "nodejs";
 
@@ -74,11 +74,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
   );
 
   try {
-    await fs.writeFile(
-      filePath,
-      `${JSON.stringify(content, null, 2)}\n`,
-      "utf8",
-    );
+    await writeLocalContent(filePath, content);
 
     return NextResponse.json(content);
   } catch (error) {

@@ -60,13 +60,13 @@ export const blankLocalizedProject = (): AboutProject => ({
 });
 
 export const blankSharedProject = (): SharedProject => ({
-  id: newTempId("project"),
+  id: newId("project"),
   githubUrl: "",
   liveUrl: "",
   technologyGroups: [],
 });
 
 export const blankTechnologyGroup = (): SharedProjectTechnologyGroup => ({
-  id: newTempId("project-tech"),
+  id: newId("project-tech"),
   items: [],
 });

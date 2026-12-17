@@ -4,98 +4,140 @@ import { TechList } from "@/components/content/TechList";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import sharedProjects from "@/i18n/shared/projects.json";
 import type { Locale } from "@/i18n/routing";
+import { getProjectSectionTitle, groupProjects } from "@/lib/projects";
+import type { AboutProject, SharedProject } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-type LocalizedProject = {
-  title: string;
-  status: string;
-  description: string;
-  highlights?: string[];
-  technologyCategories: Record<string, string>;
-};
+import { getAboutContent, getProjectsContent } from "@/server/about-content";
 
 export default async function Projects({ locale }: { locale: Locale }) {
-  const [about, common] = await Promise.all([
-    getTranslations({ locale, namespace: "about" }),
+  const [common, about, sharedProjects] = await Promise.all([
     getTranslations({ locale, namespace: "common" }),
+    getAboutContent(),
+    getProjectsContent(),
   ]);
-  const localized = about.raw("projects.items") as Record<string, LocalizedProject>;
+  const localized = about[locale].projects;
+  const otherSectionTitles = Object.entries(about)
+    .filter(([key]) => key !== locale)
+    .map(([, content]) => content.projects.sectionTitles);
+  const liveDemoLabel = common("buttons.liveDemo");
+  const githubLabel = common("buttons.github");
 
   return (
     <section id="projects" aria-labelledby="projects-title">
       <div className="mb-7 sm:mb-8 min-[1920px]:mb-10">
         <h2 id="projects-title" className="text-(length:--section-title-size) font-bold tracking-tight text-foreground">
-          {about("projects.title")}
+          {localized.title}
         </h2>
       </div>
 
-      <div className="space-y-5">
-        {sharedProjects.items.map((shared) => {
-          const project = localized[shared.id];
+      <div className="space-y-8">
+        {groupProjects(sharedProjects).map(({ id, items }) => {
+          const visibleProjects = items.filter((project) => localized.items[project.id]?.title.trim());
+          if (visibleProjects.length === 0) return null;
 
-          if (!project?.title) return null;
-
-          const groups = shared.technologyGroups
-            .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
-            .filter((group) => group.title && group.items.length);
+          const title = id
+            ? getProjectSectionTitle(id, localized.sectionTitles, ...otherSectionTitles)
+            : undefined;
+          const headingId = title ? `projects-section-${id}` : undefined;
 
           return (
-            <Card key={shared.id} className="overflow-hidden p-0">
-              <div className={cn("grid", groups.length && "lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,.95fr)]")}>
-                <div className={cn("flex min-w-0 flex-col p-5", groups.length && "lg:border-r-2 lg:border-muted-foreground/30")}>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-(length:--project-heading-size) font-bold text-foreground">{project.title}</h3>
-                    {project.status && <Badge variant="outline" className="font-mono text-xs">{project.status}</Badge>}
-                  </div>
-
-                  <p className="mt-4 text-(length:--project-body-size) leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-
-                  {!!project.highlights?.length && (
-                    <ul className="mt-5 space-y-2 text-(length:--project-body-size) text-foreground/80">
-                      {project.highlights.map((item) => (
-                        <li key={item} className="flex gap-2">
-                          <span className="font-bold text-primary" aria-hidden="true">*</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {(shared.liveUrl || shared.githubUrl) && (
-                    <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-6">
-                      {shared.liveUrl && (
-                        <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
-                          {common("buttons.liveDemo")}
-                        </a>
-                      )}
-                      {shared.githubUrl && (
-                        <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-                          {common("buttons.github")}
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {!!groups.length && (
-                  <div className="space-y-5 p-5">
-                    {groups.map((group) => (
-                      <div key={group.id}>
-                        <h4>{group.title}</h4>
-                        <TechList items={group.items} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </Card>
+            <section key={id} aria-labelledby={headingId} className="space-y-5 p-0!">
+              {title && (
+                <h3 id={headingId} className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                  {title}
+                </h3>
+              )}
+              {visibleProjects.map((shared) => (
+                <ProjectCard
+                  key={shared.id}
+                  project={localized.items[shared.id]}
+                  shared={shared}
+                  hasSectionHeading={Boolean(title)}
+                  liveDemoLabel={liveDemoLabel}
+                  githubLabel={githubLabel}
+                />
+              ))}
+            </section>
           );
         })}
       </div>
     </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  shared,
+  hasSectionHeading,
+  liveDemoLabel,
+  githubLabel,
+}: {
+  project: AboutProject;
+  shared: SharedProject;
+  hasSectionHeading: boolean;
+  liveDemoLabel: string;
+  githubLabel: string;
+}) {
+  const Heading = hasSectionHeading ? "h4" : "h3";
+  const TechnologyHeading = hasSectionHeading ? "h5" : "h4";
+  const groups = shared.technologyGroups
+    .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
+    .filter((group) => group.title && group.items.length);
+
+  return (
+    <Card className="overflow-hidden p-0">
+      <div className={cn("grid", groups.length && "lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,.95fr)]")}>
+        <div className={cn("flex min-w-0 flex-col p-5", groups.length && "lg:border-r-2 lg:border-muted-foreground/30")}>
+          <div className="flex flex-wrap items-center gap-3">
+            <Heading className="p-0! text-(length:--project-heading-size)! font-bold! text-foreground">{project.title}</Heading>
+            {project.status && <Badge variant="outline" className="font-mono text-xs">{project.status}</Badge>}
+          </div>
+
+          <p className="mt-4 text-(length:--project-body-size) leading-relaxed text-muted-foreground">
+            {project.description}
+          </p>
+
+          {!!project.highlights?.length && (
+            <ul className="mt-5 space-y-2 text-(length:--project-body-size) text-foreground/80">
+              {project.highlights.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <span className="font-bold text-primary" aria-hidden="true">*</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {(shared.liveUrl || shared.githubUrl) && (
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-6">
+              {shared.liveUrl && (
+                <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
+                  {liveDemoLabel}
+                </a>
+              )}
+              {shared.githubUrl && (
+                <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
+                  {githubLabel}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {!!groups.length && (
+          <div className="space-y-5 p-5">
+            {groups.map((group) => (
+              <div key={group.id}>
+                <TechnologyHeading className="p-1 text-sm font-semibold text-foreground sm:text-base">
+                  {group.title}
+                </TechnologyHeading>
+                <TechList items={group.items} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </Card>
   );
 }

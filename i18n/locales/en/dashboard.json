@@ -68,6 +68,12 @@
   },
   "projects": {
     "title": "Projects",
+    "newSection": "New project section",
+    "sectionName": "Section name",
+    "untitledSection": "Untitled project section",
+    "generalSection": "General projects",
+    "projectSection": "Project section",
+    "deleteSection": "Delete empty section",
     "fields": {
       "title": "Title",
       "status": "Project status",

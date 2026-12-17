@@ -2,7 +2,6 @@
 
 import { createContext, useContext } from "react";
 
-import sharedProjects from "@/i18n/shared/projects.json";
 import sharedSkills from "@/i18n/shared/skills.json";
 
 import { DashboardShell } from "./_components/dashboard-shell";
@@ -21,14 +20,15 @@ export function useCareerWorkspace() {
 
 interface CareerWorkspaceProps {
   initialAbout: AboutByLocale;
+  initialProjects: SharedProjects;
   children: React.ReactNode;
 }
 
-export function CareerWorkspace({ initialAbout, children }: CareerWorkspaceProps) {
+export function CareerWorkspace({ initialAbout, initialProjects, children }: CareerWorkspaceProps) {
   const state = useCareerData(
     initialAbout,
     sharedSkills as SharedSkills,
-    sharedProjects as SharedProjects,
+    initialProjects,
   );
 
   return (

@@ -59,6 +59,21 @@ export function useCareerData(
     setSaving(true);
 
     try {
+      const sectionIds = new Set(projects.sectionIds ?? []);
+      const sectionTitles = Object.fromEntries(
+        Object.entries(content.projects.sectionTitles ?? {}).filter(
+          ([id, title]) => sectionIds.has(id) && title.trim(),
+        ),
+      );
+      const nextProjects: SharedProjects = {
+        ...projects,
+        items: projects.items.map((project) =>
+          project.sectionId && !sectionIds.has(project.sectionId)
+            ? { ...project, sectionId: undefined }
+            : project,
+        ),
+      };
+
       const skillCategories = Object.fromEntries(
         skills.items.map(({ id }) => [id, content.skills.categories[id] ?? ""]),
       );
@@ -80,14 +95,18 @@ export function useCareerData(
 
       const nextAbout: AboutContent = {
         ...content,
-        projects: { ...content.projects, items: projectItems },
+        projects: {
+          ...content.projects,
+          sectionTitles: Object.keys(sectionTitles).length ? sectionTitles : undefined,
+          items: projectItems,
+        },
         skills: { ...content.skills, categories: skillCategories },
       };
 
       const [savedAbout, savedSkills, savedProjects] = await Promise.all([
         localContentApi.updateAbout(locale, nextAbout),
         localContentApi.updateSkills(skills),
-        localContentApi.updateProjects(projects),
+        localContentApi.updateProjects(nextProjects),
       ]);
 
       patchLocal((current) => ({
