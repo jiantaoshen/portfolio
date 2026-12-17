@@ -44,7 +44,36 @@
           ]
         }
       ]
+    },
+    {
+      "id": "jiantao-dev",
+      "sectionId": "hobby",
+      "githubUrl": "",
+      "liveUrl": "https://jiantao.dev/",
+      "technologyGroups": [
+        {
+          "id": "frontend",
+          "items": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "shadcn/ui",
+            "next-intl"
+          ]
+        },
+        {
+          "id": "content-deployment",
+          "items": [
+            "Node.js",
+            "JSON",
+            "Git",
+            "Vercel"
+          ]
+        }
+      ]
     }
   ],
-  "sectionIds": []
+  "sectionIds": [
+    "hobby"
+  ]
 }

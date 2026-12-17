@@ -23,7 +23,18 @@
         "technologyCategories": {
           "frontend": "Frontend"
         }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev – Personal portfolio",
+        "description": "Built a bilingual portfolio to showcase my projects and experience. A custom dashboard saves content changes to JSON files and only allows editing during local development. \nDashboard: https://jiantao.dev/en/dashboard ",
+        "technologyCategories": {
+          "frontend": "Frontend",
+          "content-deployment": "Content and deployment"
+        }
       }
+    },
+    "sectionTitles": {
+      "hobby": "Hobby Projects"
     }
   },
   "skills": {

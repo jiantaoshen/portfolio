@@ -23,7 +23,18 @@
         "technologyCategories": {
           "frontend": "Frontend"
         }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev – Personlig portfolio",
+        "description": "Byggde en tvåspråkig portfolio för att visa mina projekt och erfarenheter. Innehållet kan bara redigeras lokalt via en egen dashboard som sparar ändringarna i JSON-filer.\nDashboard: https://jiantao.dev/sv/dashboard",
+        "technologyCategories": {
+          "frontend": "Frontend",
+          "content-deployment": "Innehåll och drift"
+        }
       }
+    },
+    "sectionTitles": {
+      "hobby": "Hobbyprojekt"
     }
   },
   "skills": {
