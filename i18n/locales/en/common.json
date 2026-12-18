@@ -30,6 +30,7 @@
     "home": "Back to Home"
   },
   "projectDocument": {
+    "contents": "On this page",
     "back": "Back to projects",
     "techStack": "Tech stack",
     "unavailable": "This project document is not available in this language yet."

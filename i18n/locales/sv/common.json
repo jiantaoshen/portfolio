@@ -30,6 +30,7 @@
     "home": "Tillbaka till startsidan"
   },
   "projectDocument": {
+    "contents": "Innehåll",
     "back": "Tillbaka till projekt",
     "techStack": "Teknikstack",
     "unavailable": "Projektdokumentet finns ännu inte på det här språket."

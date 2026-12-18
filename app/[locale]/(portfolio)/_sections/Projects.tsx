@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { FileText } from "lucide-react";
 
 import { ProjectCarousel } from "@/components/content/ProjectCarousel";
 import { TechList } from "@/components/content/TechList";
@@ -166,7 +165,6 @@ function ProjectCard({
                   )}
                   {hasDocument && (
                     <Link href={`/${locale}/projects/${encodeURIComponent(shared.id)}`} className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-                      <FileText aria-hidden="true" />
                       {documentLabel}
                     </Link>
                   )}
