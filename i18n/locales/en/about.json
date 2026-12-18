@@ -4,17 +4,25 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Junior full stack developer with an M.Sc. in Robotics."
+    "description": "Full stack developer with an M.Sc. in Robotics."
   },
   "projects": {
     "title": "Experience",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
-        "title": "Full-Stack Developer Intern at Code & Co, Malmö",
-        "description": "Under a mentor's guidance, two colleagues and I developed two websites based on client requirements.\n1. We developed and deployed a marketing website using Next.js and Hygraph, hosted on Vercel (live link available)\n2. We developed a Hemnet-style property listing website using Supabase (not deployed)",
+        "title": "Full-Stack Developer intern at SEKOTTA, Malmö",
+        "description": "With the guidance of a mentor, two colleagues and I developed two websites based on client requirements.\n1. Developed and deployed a marketing website for BNI Broman in Lund using Next.js and Hygraph, hosted on Vercel. Website link\n2. Developed a real estate website using Supabase as the database.",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
+        }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev - Personal portfolio",
+        "description": "Built a bilingual portfolio to showcase my projects and experience. A custom dashboard saves content changes to JSON files and only allows editing during local development. \nDashboard: https://jiantao.dev/en/dashboard",
+        "technologyCategories": {
+          "frontend": "Frontend",
+          "content-deployment": "Content and deployment"
         }
       },
       "timewarp-eskilstuna": {
@@ -23,18 +31,7 @@
         "technologyCategories": {
           "frontend": "Frontend"
         }
-      },
-      "jiantao-dev": {
-        "title": "jiantao.dev – Personal portfolio",
-        "description": "Built a bilingual portfolio to showcase my projects and experience. A custom dashboard saves content changes to JSON files and only allows editing during local development. \nDashboard: https://jiantao.dev/en/dashboard",
-        "technologyCategories": {
-          "frontend": "Frontend",
-          "content-deployment": "Content and deployment"
-        }
       }
-    },
-    "sectionTitles": {
-      "hobby": "Hobby Projects"
     }
   },
   "skills": {

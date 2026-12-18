@@ -4,17 +4,25 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Junior fullstack mjukvaruutvecklare med en masterexamen i robotik."
+    "description": "Fullstack mjukvaruutvecklare med en masterexamen i robotik."
   },
   "projects": {
     "title": "Erfarenhet",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
-        "title": "Praktik som fullstackutvecklare på Code & Co, Malmö",
-        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser utifrån kundkrav.\n1. Vi utvecklade och driftsatte en marknadsföringssajt med Next.js och Hygraph på Vercel (Länken finns)\n2. Vi utvecklade en Hemnet-liknande bostadssajt med Supabase (ej driftsatt)",
+        "title": "Praktik som fullstackutvecklare på SEKOTTA, Malmö",
+        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser utifrån kundkrav.\n1. Vi utvecklade och driftsatte en marknadsföringssajt åt BNI Broman i Lund med Next.js och Hygraph på Vercel. Länk till hemsidan\n2. Vi utvecklade en bostadssajt med Supabase databas",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
+        }
+      },
+      "jiantao-dev": {
+        "title": "jiantao.dev - Personlig portfolio",
+        "description": "Byggde en tvåspråkig portfolio för att visa mina projekt och erfarenheter. Innehållet kan bara redigeras lokalt via en egen dashboard som sparar ändringarna i JSON-filer.\nDashboard: https://jiantao.dev/sv/dashboard",
+        "technologyCategories": {
+          "frontend": "Frontend",
+          "content-deployment": "Innehåll och drift"
         }
       },
       "timewarp-eskilstuna": {
@@ -23,18 +31,7 @@
         "technologyCategories": {
           "frontend": "Frontend"
         }
-      },
-      "jiantao-dev": {
-        "title": "jiantao.dev – Personlig portfolio",
-        "description": "Byggde en tvåspråkig portfolio för att visa mina projekt och erfarenheter. Innehållet kan bara redigeras lokalt via en egen dashboard som sparar ändringarna i JSON-filer.\nDashboard: https://jiantao.dev/sv/dashboard",
-        "technologyCategories": {
-          "frontend": "Frontend",
-          "content-deployment": "Innehåll och drift"
-        }
       }
-    },
-    "sectionTitles": {
-      "hobby": "Hobbyprojekt"
     }
   },
   "skills": {

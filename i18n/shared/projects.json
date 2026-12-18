@@ -30,25 +30,8 @@
       ]
     },
     {
-      "id": "timewarp-eskilstuna",
-      "startDate": "2026-08-17",
-      "endDate": "2026-09-07",
-      "githubUrl": "",
-      "liveUrl": "https://timewarpeskilstuna.se/",
-      "technologyGroups": [
-        {
-          "id": "frontend",
-          "items": [
-            "HTML",
-            "CSS"
-          ]
-        }
-      ]
-    },
-    {
       "id": "jiantao-dev",
-      "sectionId": "hobby",
-      "githubUrl": "",
+      "githubUrl": "https://github.com/jiantaoshen/portfolio",
       "liveUrl": "https://jiantao.dev/",
       "technologyGroups": [
         {
@@ -71,9 +54,23 @@
           ]
         }
       ]
+    },
+    {
+      "id": "timewarp-eskilstuna",
+      "startDate": "2026-08-17",
+      "endDate": "2026-09-07",
+      "githubUrl": "",
+      "liveUrl": "https://timewarpeskilstuna.se/",
+      "technologyGroups": [
+        {
+          "id": "frontend",
+          "items": [
+            "HTML",
+            "CSS"
+          ]
+        }
+      ]
     }
   ],
-  "sectionIds": [
-    "hobby"
-  ]
+  "sectionIds": []
 }
