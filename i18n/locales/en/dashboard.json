@@ -99,7 +99,26 @@
     "category": "Category",
     "categoryPlaceholder": "Frontend / Backend / DevOps",
     "technologiesPlaceholder": "Next.js, TypeScript, Tailwind CSS",
-    "deleteCategory": "Delete technology category"
+    "deleteCategory": "Delete technology category",
+    "document": {
+      "title": "Project document",
+      "hasContent": "Has content",
+      "hint": "Edit the detailed project documentation for the selected content language. Leave it empty to hide the Document button.",
+      "placeholder": "Describe the motivation, architecture and technical trade-offs…",
+      "formatting": "Document formatting",
+      "paragraph": "Paragraph",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "code": "Inline code",
+      "bullets": "Bulleted list",
+      "numbered": "Numbered list",
+      "quote": "Quote",
+      "undo": "Undo",
+      "redo": "Redo"
+    }
   },
   "interfaceLanguage": {
     "label": "Interface language"

@@ -3,7 +3,8 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "liveDemo": "Live",
-    "viewProjects": "View Projects"
+    "viewProjects": "View Projects",
+    "document": "Document"
   },
   "socialLinks": "Social links",
   "projectImage": {
@@ -27,5 +28,10 @@
     "title": "This page doesn't exist.",
     "description": "The page may have been moved, removed or the address may be incorrect.",
     "home": "Back to Home"
+  },
+  "projectDocument": {
+    "back": "Back to projects",
+    "techStack": "Tech stack",
+    "unavailable": "This project document is not available in this language yet."
   }
 }

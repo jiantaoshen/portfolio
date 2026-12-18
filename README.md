@@ -32,6 +32,7 @@ The Portfolio is therefore now centered around:
 - About -> Who I am
 - Skills -> What technologies I use and learn
 - Projects -> What I have built
+- Project document -> A concise explanation of the motivation, technical choices, and trade-offs, editable in the local Dashboard with Plate
 - Live -> What the project currently looks like
 - GitHub -> Source code, technical documentation, and development history
 - LinkedIn -> Professional writing and communication
@@ -90,6 +91,8 @@ Local Dashboard
 ```
 
 Git remains the source of truth. The dashboard is only available for local development and writes changes directly to the project's JSON content files.
+
+Optional project documents are stored as Plate rich-text JSON in the localized project entries. The public document pages render the content read-only using Plate's static renderer and reuse the project's shared technology groups. The Dashboard edits the selected content language using the existing Save action.
 
 ## Development
 

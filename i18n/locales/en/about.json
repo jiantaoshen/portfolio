@@ -23,7 +23,121 @@
         "technologyCategories": {
           "frontend": "Frontend",
           "content-deployment": "Content and deployment"
-        }
+        },
+        "document": [
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Why I built it"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "I wanted a portfolio that quickly answers three questions: who I am, what I have built, and where to find more detail. It supports English and Swedish and keeps the public CV concise."
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Architecture and content workflow"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "The public portfolio reads structured JSON. A custom Dashboard runs only in local development and writes changes to the corresponding JSON files. Git stores the content and its history; Vercel deploys the site."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "text": "Local Dashboard → JSON → Git → Vercel"
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Technical decisions and trade-offs"
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "JSON instead of a database"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Portfolio content is small, structured and rarely edited. JSON avoids database infrastructure and works with version control and next-intl. The trade-off is that there is no concurrent editing, complex querying or real-time synchronization."
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "Next.js instead of Astro"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "An earlier Astro version performed better in mobile Lighthouse tests (LCP 0.8 s versus 1.5 s for Next.js). I chose Next.js because I want to deepen my React and Next.js experience. The extra JavaScript cost makes performance an ongoing consideration."
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "A concise document instead of a blog"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Maintaining a blog, case studies and separate READMEs created duplicate work. I keep practical engineering decisions here and leave detailed implementation history in GitHub."
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "UI and responsiveness"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "shadcn/ui provides the UI primitives, Tailwind CSS handles layout, and shared CSS variables define responsive design tokens. This keeps styling consistent without scaling the entire page."
+              }
+            ]
+          }
+        ]
       },
       "timewarp-eskilstuna": {
         "title": "Website for the Timewarp Eskilstuna Gaming Association",

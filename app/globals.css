@@ -2,6 +2,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/*---break---*/
+@custom-variant dark (&:is(.dark *));
 
 /* =========================================
    Brand + semantic colors
@@ -164,6 +166,7 @@
 
   /* Label */
   --ui-label-font-size: 0.875rem;
+  --brand: oklch(0.623 0.214 259.815);
 }
 
 /* =========================================
@@ -533,6 +536,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
 }
 
 /* =========================================
@@ -566,4 +570,37 @@ select {
 
 ::selection {
   @apply bg-primary text-primary-foreground;
+}
+
+/* Shared Plate document typography for the public reader and local editor. */
+.project-document {
+  @apply min-w-0 break-words;
+}
+.project-document h2 {
+  @apply mt-8 mb-3 text-2xl font-bold tracking-tight;
+}
+.project-document h3 {
+  @apply mt-5 mb-2 text-lg font-semibold;
+}
+.project-document p, .project-document [data-slate-node="element"][data-block-id] {
+  @apply whitespace-pre-wrap;
+}
+.project-document p, .project-document .slate-p {
+  @apply my-2;
+}
+.project-document blockquote {
+  @apply my-4 border-l-2 border-primary/60 pl-4 text-muted-foreground italic;
+}
+.project-document code {
+  @apply rounded bg-foreground/5 px-1 py-0.5 font-mono text-[0.9em];
+}
+.project-document ul, .project-document ol {
+  @apply my-1;
+}
+.project-document > :first-child {
+  margin-top: 0;
+}
+/*---break---*/
+.dark {
+  --brand: oklch(0.707 0.165 254.624);
 }

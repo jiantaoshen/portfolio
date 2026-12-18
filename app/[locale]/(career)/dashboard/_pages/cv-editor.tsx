@@ -28,6 +28,7 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
       />
 
       <ProjectsSection
+        locale={editor.locale}
         draft={editor.draft}
         projectDraft={editor.projectDraft}
         uploadingIds={editor.uploadingIds}

@@ -1,4 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { FileText } from "lucide-react";
 
 import { ProjectCarousel } from "@/components/content/ProjectCarousel";
 import { TechList } from "@/components/content/TechList";
@@ -7,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
 import { getProjectSectionTitle, groupProjects } from "@/lib/projects";
+import { hasProjectDocument } from "@/lib/project-document";
 import type { AboutProject, SharedProject } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { getAboutContent, getProjectsContent } from "@/server/about-content";
@@ -58,6 +61,8 @@ export default async function Projects({ locale }: { locale: Locale }) {
                   hasSectionHeading={Boolean(title)}
                   liveDemoLabel={liveDemoLabel}
                   githubLabel={githubLabel}
+                  documentLabel={common("buttons.document")}
+                  locale={locale}
                   presentLabel={presentLabel}
                 />
               ))}
@@ -75,6 +80,8 @@ function ProjectCard({
   hasSectionHeading,
   liveDemoLabel,
   githubLabel,
+  documentLabel,
+  locale,
   presentLabel,
 }: {
   project: AboutProject;
@@ -82,6 +89,8 @@ function ProjectCard({
   hasSectionHeading: boolean;
   liveDemoLabel: string;
   githubLabel: string;
+  documentLabel: string;
+  locale: Locale;
   presentLabel: string;
 }) {
   const Heading = hasSectionHeading ? "h4" : "h3";
@@ -89,7 +98,8 @@ function ProjectCard({
   const groups = shared.technologyGroups
     .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
     .filter((group) => group.title && group.items.length);
-  const hasLinks = Boolean(shared.liveUrl || shared.githubUrl);
+  const hasDocument = hasProjectDocument(project.document);
+  const hasLinks = Boolean(shared.liveUrl || shared.githubUrl || hasDocument);
   const hasSummary = Boolean(project.description) || hasLinks;
   const hasTechnologies = groups.length > 0;
   const hasDetails = hasSummary || hasTechnologies;
@@ -153,6 +163,12 @@ function ProjectCard({
                     <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
                       {githubLabel}
                     </a>
+                  )}
+                  {hasDocument && (
+                    <Link href={`/${locale}/projects/${encodeURIComponent(shared.id)}`} className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
+                      <FileText aria-hidden="true" />
+                      {documentLabel}
+                    </Link>
                   )}
                 </div>
               )}

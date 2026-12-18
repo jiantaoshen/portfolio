@@ -3,7 +3,8 @@
     "linkedin": "LinkedIn",
     "github": "GitHub",
     "liveDemo": "Live",
-    "viewProjects": "Visa projekt"
+    "viewProjects": "Visa projekt",
+    "document": "Dokument"
   },
   "socialLinks": "Sociala länkar",
   "projectImage": {
@@ -27,5 +28,10 @@
     "title": "Sidan kunde inte hittas.",
     "description": "Sidan kan ha flyttats, tagits bort eller så är adressen felaktig.",
     "home": "Tillbaka till startsidan"
+  },
+  "projectDocument": {
+    "back": "Tillbaka till projekt",
+    "techStack": "Teknikstack",
+    "unavailable": "Projektdokumentet finns ännu inte på det här språket."
   }
 }

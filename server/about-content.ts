@@ -11,13 +11,12 @@ type StoredProject = AboutProject & { highlights?: string[] };
 function normalizeProjectDescriptions(content: AboutContent): AboutContent {
   const items = Object.entries(content.projects.items).map(
     ([id, project]: [string, StoredProject]) => {
-      const { title, description, highlights = [], technologyCategories } = project;
+      const { description, highlights = [], ...fields } = project;
       return [
         id,
         {
-          title,
+          ...fields,
           description: [description, ...highlights].map((line) => line.trim()).filter(Boolean).join(" "),
-          technologyCategories,
         },
       ] as const;
     },

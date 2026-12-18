@@ -37,7 +37,13 @@ export default getRequestConfig(async ({locale: overrideLocale}) => {
       locale,
 
       messages: {
-        about: about.default,
+        // Project documents are content, not ICU translation messages. Keep the
+        // rich-text values out of the global client message payload.
+        about: {
+          hero: about.default.hero,
+          about: about.default.about,
+          education: about.default.education,
+        },
 
         common: common.default,
 

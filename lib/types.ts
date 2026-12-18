@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/locales";
+import type { Value } from "platejs";
 
 export type SharedSkillGroup = {
   id: string;
@@ -40,6 +41,7 @@ export type SharedProjects = {
 export type AboutProject = {
   title: string;
   description: string;
+  document?: Value;
   technologyCategories: Record<string, string>;
 };
 

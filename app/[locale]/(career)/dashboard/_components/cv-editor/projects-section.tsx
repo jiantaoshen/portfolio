@@ -1,6 +1,7 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
+import { ChevronDown, FileText, Plus, Trash2 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
 import { Field } from "@/app/[locale]/(career)/dashboard/_components/field";
@@ -8,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import type { Locale } from "@/lib/locales";
+import { hasProjectDocument } from "@/lib/project-document";
 import {
   blankLocalizedProject,
   blankTechnologyGroup,
@@ -29,7 +33,10 @@ import type {
 import { DeleteButton, ListField, ReorderableCard } from "./editor-fields";
 import { ProjectImageField } from "./project-image-field";
 
+const ProjectDocumentEditor = dynamic(() => import("@/components/content/ProjectDocumentEditor").then((module) => module.ProjectDocumentEditor));
+
 export function ProjectsSection({
+  locale,
   draft,
   projectDraft,
   uploadingIds,
@@ -41,6 +48,7 @@ export function ProjectsSection({
   addProject,
   removeProject,
 }: {
+  locale: Locale;
   draft: AboutContent;
   projectDraft: SharedProjects;
   uploadingIds: string[];
@@ -68,6 +76,7 @@ export function ProjectsSection({
         {section.items.map((project, index) => (
           <ProjectEditor
             key={project.id}
+            locale={locale}
             index={index}
             count={section.items.length}
             sectionId={section.id}
@@ -219,6 +228,7 @@ export function ProjectsSection({
 }
 
 function ProjectEditor({
+  locale,
   project,
   uploading,
   onUpload,
@@ -232,6 +242,7 @@ function ProjectEditor({
   onLocalizedChange,
   onDelete,
 }: {
+  locale: Locale;
   project: SharedProject;
   uploading: boolean;
   onUpload: (files: File[], replaceIndex?: number) => Promise<void>;
@@ -449,6 +460,19 @@ function ProjectEditor({
             }
           />
         </Field>
+
+        <Collapsible defaultOpen={false} key={`${project.id}:${locale}`} className="min-w-0 rounded-lg border border-foreground/10 md:col-span-2">
+          <CollapsibleTrigger render={<Button type="button" variant="ghost" className="group w-full justify-start gap-2 px-3 py-5" />}>
+            <FileText aria-hidden="true" />
+            {t("projects.document.title")}
+            {hasProjectDocument(localized.document) && <span className="text-xs font-normal text-muted-foreground">{t("projects.document.hasContent")}</span>}
+            <ChevronDown className="ml-auto transition-transform group-aria-expanded:rotate-180" aria-hidden="true" />
+          </CollapsibleTrigger>
+          <CollapsibleContent className="space-y-2 p-3 pt-1">
+            <p className="text-xs text-muted-foreground">{t("projects.document.hint")}</p>
+            <ProjectDocumentEditor value={localized.document} onChange={(document) => onLocalizedChange({ ...localized, document })} />
+          </CollapsibleContent>
+        </Collapsible>
 
         <div className="md:col-span-2">
           <DeleteButton label={t("actions.delete")} onClick={onDelete} />

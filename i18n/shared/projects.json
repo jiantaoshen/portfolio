@@ -53,7 +53,8 @@
             "TypeScript",
             "Tailwind CSS",
             "shadcn/ui",
-            "next-intl"
+            "next-intl",
+            "Plate.js"
           ]
         },
         {
