@@ -31,11 +31,13 @@
     },
     {
       "id": "jiantao-dev",
-      "image": {
-        "src": "/projects/portfolio-dashboard.png",
-        "width": 1737,
-        "height": 905
-      },
+      "images": [
+        {
+          "src": "/projects/portfolio-dashboard.png",
+          "width": 1891,
+          "height": 782
+        }
+      ],
       "githubUrl": "https://github.com/jiantaoshen/portfolio",
       "liveUrl": "https://jiantao.dev/",
       "technologyGroups": [

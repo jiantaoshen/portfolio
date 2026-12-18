@@ -2,7 +2,7 @@ import en from "@/i18n/locales/en/about.json";
 import sv from "@/i18n/locales/sv/about.json";
 import sharedProjects from "@/i18n/shared/projects.json";
 import sharedSkills from "@/i18n/shared/skills.json";
-import type { AboutByLocale, AboutContent, AboutProject, SharedProjects, SharedSkills } from "@/lib/types";
+import type { AboutByLocale, AboutContent, AboutProject, ProjectImage, SharedProject, SharedProjects, SharedSkills } from "@/lib/types";
 
 import { readLocalContent } from "./local-content";
 
@@ -40,8 +40,13 @@ export async function getAboutContent(): Promise<AboutByLocale> {
   };
 }
 
-export function getProjectsContent() {
-  return readLocalContent<SharedProjects>(sharedProjects, "i18n", "shared", "projects.json");
+export async function getProjectsContent(): Promise<SharedProjects> {
+  const content = await readLocalContent<SharedProjects>(sharedProjects, "i18n", "shared", "projects.json");
+  // Older local drafts stored a single image. Only write the array on the next save.
+  const items = content.items.map(({ image, ...project }: SharedProject & { image?: ProjectImage }) =>
+    image && !project.images ? { ...project, images: [image] } : project,
+  );
+  return { ...content, items };
 }
 
 export function getSkillsContent() {

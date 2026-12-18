@@ -14,6 +14,7 @@ import {
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 import type { Locale } from "@/i18n/routing";
 import { localContentApi } from "@/lib/api";
+import { maxProjectImages } from "@/lib/projects";
 import { getSkillGroups, withSkillOrder } from "@/lib/skills";
 import type {
   AboutContent,
@@ -49,14 +50,20 @@ export function useCvEditor(initialLocale: Locale) {
   );
   const [uploadingIds, setUploadingIds] = useState<string[]>([]);
 
-  const uploadProjectImage = async (id: string, file: File) => {
+  const uploadProjectImages = async (id: string, files: File[], replaceIndex?: number) => {
     setUploadingIds((current) => [...current, id]);
     try {
-      const image = await localContentApi.uploadProjectImage(file);
-      // Merge into the latest draft in case the project moved or changed during upload.
+      // Only change the draft after the entire selection has uploaded successfully.
+      const uploaded = await Promise.all(files.map(localContentApi.uploadProjectImage));
       setProjectsDraft((current) => ({
         ...current,
-        items: current.items.map((item) => item.id === id ? { ...item, image } : item),
+        items: current.items.map((item) => {
+          if (item.id !== id) return item;
+          const images = [...(item.images ?? [])];
+          if (replaceIndex === undefined) images.push(...uploaded);
+          else images[replaceIndex] = uploaded[0];
+          return images.length <= maxProjectImages ? { ...item, images } : item;
+        }),
       }));
     } finally {
       setUploadingIds((current) => current.filter((item) => item !== id));
@@ -243,7 +250,7 @@ export function useCvEditor(initialLocale: Locale) {
     skillDraft,
     projectDraft,
     uploadingIds,
-    uploadProjectImage,
+    uploadProjectImages,
     otherProjectSectionTitles,
     setDraft,
     setSkillsDraft,

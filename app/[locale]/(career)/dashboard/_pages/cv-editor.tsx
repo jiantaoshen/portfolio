@@ -31,7 +31,7 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
         draft={editor.draft}
         projectDraft={editor.projectDraft}
         uploadingIds={editor.uploadingIds}
-        uploadProjectImage={editor.uploadProjectImage}
+        uploadProjectImages={editor.uploadProjectImages}
         otherSectionTitles={editor.otherProjectSectionTitles}
         setDraft={editor.setDraft}
         setProjectsDraft={editor.setProjectsDraft}

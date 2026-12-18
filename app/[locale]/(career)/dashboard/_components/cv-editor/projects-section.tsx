@@ -33,7 +33,7 @@ export function ProjectsSection({
   draft,
   projectDraft,
   uploadingIds,
-  uploadProjectImage,
+  uploadProjectImages,
   otherSectionTitles,
   setDraft,
   setProjectsDraft,
@@ -44,7 +44,7 @@ export function ProjectsSection({
   draft: AboutContent;
   projectDraft: SharedProjects;
   uploadingIds: string[];
-  uploadProjectImage: (id: string, file: File) => Promise<void>;
+  uploadProjectImages: (id: string, files: File[], replaceIndex?: number) => Promise<void>;
   otherSectionTitles: (Record<string, string> | undefined)[];
   setDraft: (updater: Updater<AboutContent>) => void;
   setProjectsDraft: (updater: Updater<SharedProjects>) => void;
@@ -74,7 +74,7 @@ export function ProjectsSection({
             sectionOptions={sectionOptions}
             project={project}
             uploading={uploadingIds.includes(project.id)}
-            onUpload={(file) => uploadProjectImage(project.id, file)}
+            onUpload={(files, replaceIndex) => uploadProjectImages(project.id, files, replaceIndex)}
             localized={
               draft.projects.items[project.id] ?? blankLocalizedProject()
             }
@@ -234,7 +234,7 @@ function ProjectEditor({
 }: {
   project: SharedProject;
   uploading: boolean;
-  onUpload: (file: File) => Promise<void>;
+  onUpload: (files: File[], replaceIndex?: number) => Promise<void>;
   localized: AboutProject;
   sectionId: string;
   sectionOptions: { id: string; title: string }[];
@@ -342,10 +342,14 @@ function ProjectEditor({
         </div>
 
         <ProjectImageField
-          image={project.image}
+          title={localized.title}
+          images={project.images ?? []}
           uploading={uploading}
           onUpload={onUpload}
-          onRemove={() => onProjectChange({ ...project, image: undefined })}
+          onRemove={(index) => onProjectChange({
+            ...project,
+            images: project.images?.filter((_, i) => i !== index),
+          })}
         />
 
         <div className="md:col-span-2">

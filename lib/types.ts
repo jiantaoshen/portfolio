@@ -26,7 +26,7 @@ export type SharedProject = {
   sectionId?: string;
   startDate?: string;
   endDate?: string;
-  image?: ProjectImage;
+  images?: ProjectImage[];
   githubUrl: string;
   liveUrl: string;
   technologyGroups: SharedProjectTechnologyGroup[];

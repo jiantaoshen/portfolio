@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+import { ProjectThumbnail } from "@/components/content/ProjectThumbnail";
 import { TechList } from "@/components/content/TechList";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -93,13 +93,14 @@ function ProjectCard({
   const hasSummary = Boolean(project.description) || hasLinks;
   const hasTechnologies = groups.length > 0;
   const hasDetails = hasSummary || hasTechnologies;
+  const images = shared.images ?? [];
 
   return (
     <Card className="@container/project gap-0 p-0">
       <header
         className={cn(
           "flex flex-wrap items-center justify-center gap-x-3 gap-y-2 p-5 text-center",
-          (shared.image || hasDetails) && "border-b border-border/30",
+          (images.length > 0 || hasDetails) && "border-b border-border/30",
         )}
       >
         <Heading className="min-w-0 p-0! text-(length:--project-heading-size)! font-bold! text-foreground">
@@ -120,18 +121,24 @@ function ProjectCard({
         </Badge>
       </header>
 
-      {shared.image && (
-        <Image
-          src={shared.image.src}
-          width={shared.image.width}
-          height={shared.image.height}
-          alt=""
-          sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 70vw, 1100px"
+      {images.length > 0 && (
+        <div
           className={cn(
-            "h-auto max-h-[32rem] w-full bg-muted/30 object-contain",
+            "flex items-center justify-center gap-2 bg-muted/30 p-3 @lg/project:gap-4 @lg/project:p-4",
             hasDetails && "border-b border-border/30",
           )}
-        />
+        >
+          {images.map((image, index) => (
+            <div key={index} className="flex min-w-0 max-w-96 flex-1 justify-center">
+              <ProjectThumbnail
+                image={image}
+                title={project.title}
+                position={index + 1}
+                count={images.length}
+              />
+            </div>
+          ))}
+        </div>
       )}
 
       {hasDetails && (

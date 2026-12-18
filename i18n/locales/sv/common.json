@@ -6,6 +6,11 @@
     "viewProjects": "Visa projekt"
   },
   "socialLinks": "Sociala länkar",
+  "projectImage": {
+    "enlarge": "Förstora bilden för {title}",
+    "preview": "Förhandsvisning av {title}",
+    "close": "Stäng bilden"
+  },
   "language": {
     "english": "English",
     "swedish": "Svenska"

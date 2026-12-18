@@ -1,6 +1,7 @@
 import type { ProjectImage, SharedProject, SharedProjects } from "@/lib/types";
 
 export const projectImageTypes = ["image/jpeg", "image/png", "image/webp"];
+export const maxProjectImages = 3;
 export const maxProjectImageBytes = 5 * 1024 * 1024;
 
 export function isProjectImage(image: unknown): image is ProjectImage {

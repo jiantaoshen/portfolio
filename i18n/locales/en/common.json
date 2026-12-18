@@ -6,6 +6,11 @@
     "viewProjects": "View Projects"
   },
   "socialLinks": "Social links",
+  "projectImage": {
+    "enlarge": "Enlarge image for {title}",
+    "preview": "Preview of {title}",
+    "close": "Close image"
+  },
   "language": {
     "english": "English",
     "swedish": "Svenska"
