@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { NextResponse } from "next/server";
 
-import { hasValidProjectDates } from "@/lib/projects";
+import { hasValidProjectDates, isProjectImage } from "@/lib/projects";
 import type { SharedProjects } from "@/lib/types";
 import { writeLocalContent } from "@/server/local-content";
 
@@ -49,6 +49,10 @@ export async function PUT(request: Request) {
 
   if (content.items.some((project) => !hasValidProjectDates(project))) {
     return NextResponse.json({ error: "Invalid project dates." }, { status: 400 });
+  }
+
+  if (content.items.some(({ image }) => image !== undefined && !isProjectImage(image))) {
+    return NextResponse.json({ error: "Invalid project image." }, { status: 400 });
   }
 
   const filePath = path.join(process.cwd(), "i18n", "shared", "projects.json");

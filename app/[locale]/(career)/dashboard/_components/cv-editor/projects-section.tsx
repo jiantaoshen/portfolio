@@ -27,10 +27,13 @@ import type {
 } from "@/lib/types";
 
 import { DeleteButton, ListField, ReorderableCard } from "./editor-fields";
+import { ProjectImageField } from "./project-image-field";
 
 export function ProjectsSection({
   draft,
   projectDraft,
+  uploadingIds,
+  uploadProjectImage,
   otherSectionTitles,
   setDraft,
   setProjectsDraft,
@@ -40,6 +43,8 @@ export function ProjectsSection({
 }: {
   draft: AboutContent;
   projectDraft: SharedProjects;
+  uploadingIds: string[];
+  uploadProjectImage: (id: string, file: File) => Promise<void>;
   otherSectionTitles: (Record<string, string> | undefined)[];
   setDraft: (updater: Updater<AboutContent>) => void;
   setProjectsDraft: (updater: Updater<SharedProjects>) => void;
@@ -68,6 +73,8 @@ export function ProjectsSection({
             sectionId={section.id}
             sectionOptions={sectionOptions}
             project={project}
+            uploading={uploadingIds.includes(project.id)}
+            onUpload={(file) => uploadProjectImage(project.id, file)}
             localized={
               draft.projects.items[project.id] ?? blankLocalizedProject()
             }
@@ -213,6 +220,8 @@ export function ProjectsSection({
 
 function ProjectEditor({
   project,
+  uploading,
+  onUpload,
   localized,
   sectionId,
   sectionOptions,
@@ -224,6 +233,8 @@ function ProjectEditor({
   onDelete,
 }: {
   project: SharedProject;
+  uploading: boolean;
+  onUpload: (file: File) => Promise<void>;
   localized: AboutProject;
   sectionId: string;
   sectionOptions: { id: string; title: string }[];
@@ -329,6 +340,13 @@ function ProjectEditor({
             />
           </Field>
         </div>
+
+        <ProjectImageField
+          image={project.image}
+          uploading={uploading}
+          onUpload={onUpload}
+          onRemove={() => onProjectChange({ ...project, image: undefined })}
+        />
 
         <div className="md:col-span-2">
           <Field label={t("projects.fields.summary")}>

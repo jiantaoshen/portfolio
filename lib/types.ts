@@ -15,11 +15,18 @@ export type SharedProjectTechnologyGroup = {
   items: string[];
 };
 
+export type ProjectImage = {
+  src: string;
+  width: number;
+  height: number;
+};
+
 export type SharedProject = {
   id: string;
   sectionId?: string;
   startDate?: string;
   endDate?: string;
+  image?: ProjectImage;
   githubUrl: string;
   liveUrl: string;
   technologyGroups: SharedProjectTechnologyGroup[];

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { TechList } from "@/components/content/TechList";
@@ -98,7 +99,7 @@ function ProjectCard({
       <header
         className={cn(
           "flex flex-wrap items-center justify-center gap-x-3 gap-y-2 p-5 text-center",
-          hasDetails && "border-b border-border/30",
+          (shared.image || hasDetails) && "border-b border-border/30",
         )}
       >
         <Heading className="min-w-0 p-0! text-(length:--project-heading-size)! font-bold! text-foreground">
@@ -118,6 +119,20 @@ function ProjectCard({
           )}
         </Badge>
       </header>
+
+      {shared.image && (
+        <Image
+          src={shared.image.src}
+          width={shared.image.width}
+          height={shared.image.height}
+          alt=""
+          sizes="(max-width: 1023px) 100vw, (max-width: 1535px) 70vw, 1100px"
+          className={cn(
+            "h-auto max-h-[32rem] w-full bg-muted/30 object-contain",
+            hasDetails && "border-b border-border/30",
+          )}
+        />
+      )}
 
       {hasDetails && (
         <div className={cn("grid", hasSummary && hasTechnologies && "@lg/project:grid-cols-2")}>

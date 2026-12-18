@@ -30,6 +30,8 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
       <ProjectsSection
         draft={editor.draft}
         projectDraft={editor.projectDraft}
+        uploadingIds={editor.uploadingIds}
+        uploadProjectImage={editor.uploadProjectImage}
         otherSectionTitles={editor.otherProjectSectionTitles}
         setDraft={editor.setDraft}
         setProjectsDraft={editor.setProjectsDraft}
@@ -57,6 +59,7 @@ export function CvEditorPage({ initialLocale }: CvEditorPageProps) {
         locale={editor.locale}
         setLocale={editor.setLocale}
         saving={editor.saving}
+        uploading={editor.uploadingIds.length > 0}
         onSave={editor.save}
       />
     </div>

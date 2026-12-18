@@ -1,4 +1,17 @@
-import type { SharedProject, SharedProjects } from "@/lib/types";
+import type { ProjectImage, SharedProject, SharedProjects } from "@/lib/types";
+
+export const projectImageTypes = ["image/jpeg", "image/png", "image/webp"];
+export const maxProjectImageBytes = 5 * 1024 * 1024;
+
+export function isProjectImage(image: unknown): image is ProjectImage {
+  if (!image || typeof image !== "object") return false;
+  const { src, width, height } = image as Partial<ProjectImage>;
+  return (
+    typeof src === "string" && /^\/projects\/[\w-]+\.(?:webp|png|jpe?g)$/.test(src) &&
+    typeof width === "number" && Number.isInteger(width) && width > 0 && width <= 1920 &&
+    typeof height === "number" && Number.isInteger(height) && height > 0 && height <= 1920
+  );
+}
 
 export type ProjectSection = {
   id: string;

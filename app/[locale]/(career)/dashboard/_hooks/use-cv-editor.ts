@@ -13,6 +13,7 @@ import {
   type Updater,
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 import type { Locale } from "@/i18n/routing";
+import { localContentApi } from "@/lib/api";
 import { getSkillGroups, withSkillOrder } from "@/lib/skills";
 import type {
   AboutContent,
@@ -46,6 +47,21 @@ export function useCvEditor(initialLocale: Locale) {
   const [projectDraft, setProjectsDraft] = useState<SharedProjects>(
     () => clone(data.projects),
   );
+  const [uploadingIds, setUploadingIds] = useState<string[]>([]);
+
+  const uploadProjectImage = async (id: string, file: File) => {
+    setUploadingIds((current) => [...current, id]);
+    try {
+      const image = await localContentApi.uploadProjectImage(file);
+      // Merge into the latest draft in case the project moved or changed during upload.
+      setProjectsDraft((current) => ({
+        ...current,
+        items: current.items.map((item) => item.id === id ? { ...item, image } : item),
+      }));
+    } finally {
+      setUploadingIds((current) => current.filter((item) => item !== id));
+    }
+  };
 
   const draft = drafts[locale];
   const skillDraft = skillDrafts[locale];
@@ -226,6 +242,8 @@ export function useCvEditor(initialLocale: Locale) {
     draft,
     skillDraft,
     projectDraft,
+    uploadingIds,
+    uploadProjectImage,
     otherProjectSectionTitles,
     setDraft,
     setSkillsDraft,
