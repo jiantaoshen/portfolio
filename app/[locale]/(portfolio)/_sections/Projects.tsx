@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import { ProjectThumbnail } from "@/components/content/ProjectThumbnail";
+import { ProjectCarousel } from "@/components/content/ProjectCarousel";
 import { TechList } from "@/components/content/TechList";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -124,20 +124,11 @@ function ProjectCard({
       {images.length > 0 && (
         <div
           className={cn(
-            "flex items-center justify-center gap-2 bg-muted/30 p-3 @lg/project:gap-4 @lg/project:p-4",
+            "bg-muted/30 p-3 @lg/project:p-4",
             hasDetails && "border-b border-border/30",
           )}
         >
-          {images.map((image, index) => (
-            <div key={index} className="flex min-w-0 max-w-96 flex-1 justify-center">
-              <ProjectThumbnail
-                image={image}
-                title={project.title}
-                position={index + 1}
-                count={images.length}
-              />
-            </div>
-          ))}
+          <ProjectCarousel images={images} title={project.title} />
         </div>
       )}
 

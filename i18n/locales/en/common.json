@@ -7,6 +7,10 @@
   },
   "socialLinks": "Social links",
   "projectImage": {
+    "gallery": "Images for {title}",
+    "position": "Image {current} of {total}",
+    "previous": "Previous image",
+    "next": "Next image",
     "enlarge": "Enlarge image for {title}",
     "preview": "Preview of {title}",
     "close": "Close image"

@@ -7,6 +7,10 @@
   },
   "socialLinks": "Sociala länkar",
   "projectImage": {
+    "gallery": "Bilder för {title}",
+    "position": "Bild {current} av {total}",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
     "enlarge": "Förstora bilden för {title}",
     "preview": "Förhandsvisning av {title}",
     "close": "Stäng bilden"

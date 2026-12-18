@@ -25,11 +25,6 @@ export function ProjectThumbnail({
   const t = useTranslations("common.projectImage");
   const caption = count > 1 ? `${title} (${position}/${count})` : title;
   const label = t("enlarge", { title: caption });
-  const scale = Math.min(
-    1,
-    (compact ? 112 : 384) / image.width,
-    (compact ? 63 : 216) / image.height,
-  );
 
   return (
     <Dialog.Root>
@@ -37,16 +32,17 @@ export function ProjectThumbnail({
         aria-label={label}
         title={label}
         className={cn(
-          "relative flex max-w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-primary",
-          compact ? "size-full -outline-offset-2" : "shadow-sm ring-1 ring-foreground/10 transition-shadow hover:shadow-md",
+          "relative flex size-full min-w-0 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-primary",
+          compact ? "-outline-offset-2" : "bg-foreground/[0.03] shadow-sm ring-1 ring-foreground/10 transition-shadow hover:shadow-md",
         )}
       >
         <Image
           src={image.src}
           alt=""
-          width={Math.max(1, Math.round(image.width * scale))}
-          height={Math.max(1, Math.round(image.height * scale))}
-          className="h-auto max-w-full"
+          fill
+          sizes={compact ? "112px" : "(max-width: 640px) 90vw, 576px"}
+          className="object-contain"
+          draggable={false}
         />
         {!compact && (
           <span className="absolute right-1 bottom-1 rounded-md bg-black/70 p-1 text-white @lg/project:right-2 @lg/project:bottom-2 @lg/project:p-1.5">
