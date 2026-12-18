@@ -14,11 +14,13 @@ export function SaveBar({
   locale,
   setLocale,
   saving,
+  uploading,
   onSave,
 }: {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   saving: boolean;
+  uploading: boolean;
   onSave: () => Promise<void>;
 }) {
   const t = useTranslations("dashboard");
@@ -45,15 +47,17 @@ export function SaveBar({
         <Button
           type="button"
           className="w-full sm:w-auto"
-          disabled={saving}
+          disabled={saving || uploading}
           onClick={() => void onSave().catch(() => {})}
         >
           <Save className="mr-2 size-4" />
-          {saving
-            ? t("actions.saving")
-            : t("actions.saveLanguage", {
-                language: localeMeta[locale].label,
-              })}
+          {uploading
+            ? t("projects.image.uploading")
+            : saving
+              ? t("actions.saving")
+              : t("actions.saveLanguage", {
+                  language: localeMeta[locale].label,
+                })}
         </Button>
       </CardContent>
     </Card>

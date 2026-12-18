@@ -27,10 +27,13 @@ import type {
 } from "@/lib/types";
 
 import { DeleteButton, ListField, ReorderableCard } from "./editor-fields";
+import { ProjectImageField } from "./project-image-field";
 
 export function ProjectsSection({
   draft,
   projectDraft,
+  uploadingIds,
+  uploadProjectImages,
   otherSectionTitles,
   setDraft,
   setProjectsDraft,
@@ -40,6 +43,8 @@ export function ProjectsSection({
 }: {
   draft: AboutContent;
   projectDraft: SharedProjects;
+  uploadingIds: string[];
+  uploadProjectImages: (id: string, files: File[], replaceIndex?: number) => Promise<void>;
   otherSectionTitles: (Record<string, string> | undefined)[];
   setDraft: (updater: Updater<AboutContent>) => void;
   setProjectsDraft: (updater: Updater<SharedProjects>) => void;
@@ -68,6 +73,8 @@ export function ProjectsSection({
             sectionId={section.id}
             sectionOptions={sectionOptions}
             project={project}
+            uploading={uploadingIds.includes(project.id)}
+            onUpload={(files, replaceIndex) => uploadProjectImages(project.id, files, replaceIndex)}
             localized={
               draft.projects.items[project.id] ?? blankLocalizedProject()
             }
@@ -213,6 +220,8 @@ export function ProjectsSection({
 
 function ProjectEditor({
   project,
+  uploading,
+  onUpload,
   localized,
   sectionId,
   sectionOptions,
@@ -224,6 +233,8 @@ function ProjectEditor({
   onDelete,
 }: {
   project: SharedProject;
+  uploading: boolean;
+  onUpload: (files: File[], replaceIndex?: number) => Promise<void>;
   localized: AboutProject;
   sectionId: string;
   sectionOptions: { id: string; title: string }[];
@@ -329,6 +340,17 @@ function ProjectEditor({
             />
           </Field>
         </div>
+
+        <ProjectImageField
+          title={localized.title}
+          images={project.images ?? []}
+          uploading={uploading}
+          onUpload={onUpload}
+          onRemove={(index) => onProjectChange({
+            ...project,
+            images: project.images?.filter((_, i) => i !== index),
+          })}
+        />
 
         <div className="md:col-span-2">
           <Field label={t("projects.fields.summary")}>

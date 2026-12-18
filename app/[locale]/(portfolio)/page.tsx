@@ -21,10 +21,35 @@ export async function generateMetadata({params}: HomePageProps): Promise<Metadat
   }
 
   const about = await getTranslations({locale, namespace: "about"});
+  const title = "Jiantao Shen | Fullstack Developer";
+  const description = about("about.description");
+  const image = {
+    url: "/share-preview.png",
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: "Jiantao Shen - Fullstack Developer",
+  };
 
   return {
-    title: "Jiantao Shen | Fullstack Developer",
-    description: about("about.description"),
+    metadataBase: new URL("https://jiantao.dev"),
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      url: `/${locale}`,
+      siteName: "Jiantao.dev",
+      locale: locale === "sv" ? "sv_SE" : "en_US",
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 

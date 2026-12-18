@@ -13,6 +13,8 @@ import {
   type Updater,
 } from "@/app/[locale]/(career)/dashboard/_lib/editor-utils";
 import type { Locale } from "@/i18n/routing";
+import { localContentApi } from "@/lib/api";
+import { maxProjectImages } from "@/lib/projects";
 import { getSkillGroups, withSkillOrder } from "@/lib/skills";
 import type {
   AboutContent,
@@ -46,6 +48,27 @@ export function useCvEditor(initialLocale: Locale) {
   const [projectDraft, setProjectsDraft] = useState<SharedProjects>(
     () => clone(data.projects),
   );
+  const [uploadingIds, setUploadingIds] = useState<string[]>([]);
+
+  const uploadProjectImages = async (id: string, files: File[], replaceIndex?: number) => {
+    setUploadingIds((current) => [...current, id]);
+    try {
+      // Only change the draft after the entire selection has uploaded successfully.
+      const uploaded = await Promise.all(files.map(localContentApi.uploadProjectImage));
+      setProjectsDraft((current) => ({
+        ...current,
+        items: current.items.map((item) => {
+          if (item.id !== id) return item;
+          const images = [...(item.images ?? [])];
+          if (replaceIndex === undefined) images.push(...uploaded);
+          else images[replaceIndex] = uploaded[0];
+          return images.length <= maxProjectImages ? { ...item, images } : item;
+        }),
+      }));
+    } finally {
+      setUploadingIds((current) => current.filter((item) => item !== id));
+    }
+  };
 
   const draft = drafts[locale];
   const skillDraft = skillDrafts[locale];
@@ -226,6 +249,8 @@ export function useCvEditor(initialLocale: Locale) {
     draft,
     skillDraft,
     projectDraft,
+    uploadingIds,
+    uploadProjectImages,
     otherProjectSectionTitles,
     setDraft,
     setSkillsDraft,

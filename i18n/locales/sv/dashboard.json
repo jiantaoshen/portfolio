@@ -72,6 +72,19 @@
     "generalSection": "Allmänna projekt",
     "projectSection": "Projektsektion",
     "deleteSection": "Ta bort tom sektion",
+    "image": {
+      "title": "Projektbilder",
+      "localOnly": "Bilder kan bara ändras lokalt i utvecklingsläget.",
+      "hint": "Dra och släpp bilder här. JPG, PNG eller WebP, max 5 MB per bild.",
+      "choose": "Välj bilder",
+      "replace": "Byt bild {index}",
+      "remove": "Ta bort bild {index}",
+      "uploading": "Laddar upp…",
+      "full": "Byt ut eller ta bort en bild för att lägga till en ny.",
+      "limit": "Du kan ha högst {max} bilder per projekt. Inga bilder har lagts till.",
+      "invalid": "Välj JPG-, PNG- eller WebP-bilder på högst 5 MB vardera.",
+      "failed": "Uppladdningen misslyckades. Kontrollera bilderna och försök igen."
+    },
     "fields": {
       "title": "Titel",
       "startDate": "Startdatum",

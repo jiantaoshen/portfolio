@@ -30,25 +30,20 @@
       ]
     },
     {
-      "id": "timewarp-eskilstuna",
-      "startDate": "2026-08-17",
-      "endDate": "2026-09-07",
-      "githubUrl": "",
-      "liveUrl": "https://timewarpeskilstuna.se/",
-      "technologyGroups": [
-        {
-          "id": "frontend",
-          "items": [
-            "HTML",
-            "CSS"
-          ]
-        }
-      ]
-    },
-    {
       "id": "jiantao-dev",
-      "sectionId": "hobby",
-      "githubUrl": "",
+      "images": [
+        {
+          "src": "/projects/portfolio-dashboard.png",
+          "width": 1891,
+          "height": 782
+        },
+        {
+          "src": "/projects/ca6d708c87b28be5e761204802b282bf6b91d34bb096e725a77b38178b53378c.webp",
+          "width": 1880,
+          "height": 866
+        }
+      ],
+      "githubUrl": "https://github.com/jiantaoshen/portfolio",
       "liveUrl": "https://jiantao.dev/",
       "technologyGroups": [
         {
@@ -64,16 +59,37 @@
         {
           "id": "content-deployment",
           "items": [
-            "Node.js",
             "JSON",
             "Git",
             "Vercel"
           ]
         }
+      ],
+      "startDate": "2026-08-10"
+    },
+    {
+      "id": "timewarp-eskilstuna",
+      "startDate": "2026-08-17",
+      "endDate": "2026-09-07",
+      "githubUrl": "",
+      "liveUrl": "https://timewarpeskilstuna.se/",
+      "technologyGroups": [
+        {
+          "id": "frontend",
+          "items": [
+            "HTML",
+            "CSS"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "src": "/projects/61e73c17607eb33dde21be8a8dfbabd26f80eadd56bc12cc9ca1eff7e0bd3ad0.webp",
+          "width": 817,
+          "height": 802
+        }
       ]
     }
   ],
-  "sectionIds": [
-    "hobby"
-  ]
+  "sectionIds": []
 }

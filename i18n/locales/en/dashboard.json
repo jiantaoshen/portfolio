@@ -72,6 +72,19 @@
     "generalSection": "General projects",
     "projectSection": "Project section",
     "deleteSection": "Delete empty section",
+    "image": {
+      "title": "Project images",
+      "localOnly": "Images can only be changed locally in development mode.",
+      "hint": "Drop images here. JPG, PNG or WebP, up to 5 MB each.",
+      "choose": "Choose images",
+      "replace": "Replace image {index}",
+      "remove": "Remove image {index}",
+      "uploading": "Uploading…",
+      "full": "Replace or remove an image to add a new one.",
+      "limit": "Each project can have up to {max} images. No images were added.",
+      "invalid": "Choose JPG, PNG or WebP images up to 5 MB each.",
+      "failed": "Upload failed. Check the images and try again."
+    },
     "fields": {
       "title": "Title",
       "startDate": "Start date",
