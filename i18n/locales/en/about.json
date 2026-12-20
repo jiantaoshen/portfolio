@@ -11,7 +11,7 @@
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
         "title": "Full-Stack Developer intern at SEKOTTA, Malmö",
-        "description": "With the guidance of a mentor, two colleagues and I developed two websites based on client requirements.\n1. Developed and deployed a marketing website for BNI Broman in Lund using Next.js and Hygraph, hosted on Vercel. Website link\n2. Developed a real estate website using Supabase as the database.",
+        "description": "With guidance from a mentor, two colleagues and I built two websites for clients.\n1. We built a marketing website for BNI Broman in Lund using Next.js and Hygraph and deployed it on Vercel.\n2. We built a real estate website using Supabase for the database.",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
@@ -19,7 +19,7 @@
       },
       "jiantao-dev": {
         "title": "jiantao.dev - Personal portfolio",
-        "description": "Built a bilingual portfolio to showcase my projects and experience. A custom dashboard saves content changes to JSON files and only allows editing during local development. \nDashboard: https://jiantao.dev/en/dashboard",
+        "description": "Built a bilingual portfolio with a custom editor. I edit my CV and project descriptions locally, save them as JSON and publish changes through Git.",
         "technologyCategories": {
           "frontend": "Frontend",
           "content-deployment": "Content and deployment"
@@ -53,7 +53,7 @@
             "type": "p",
             "children": [
               {
-                "text": "The public portfolio reads structured JSON. A custom Dashboard runs only in local development and writes changes to the corresponding JSON files. Git stores the content and its history; Vercel deploys the site."
+                "text": "The portfolio reads structured JSON files. The editor writes to these files during local development. Git tracks the changes and Vercel deploys the site. Visitors can try the editor in demo mode without changing the published content."
               }
             ]
           },

@@ -1,13 +1,15 @@
 {
   "title": {
-    "local": "Local Content Editor"
+    "local": "Local Content Editor",
+    "demo": "Editor demo"
   },
   "nav": {
     "cv": "CV",
     "portfolio": "Portfolio home"
   },
   "status": {
-    "local": "Local"
+    "local": "Local",
+    "demo": "Try editing the CV. Changes stay in this tab and disappear when you refresh or reset the demo."
   },
   "contentLanguage": {
     "label": "Content language"
@@ -19,6 +21,7 @@
   },
   "actions": {
     "saving": "Saving...",
+    "resetDemo": "Reset demo",
     "delete": "Delete",
     "newProject": "New project",
     "dismiss": "Dismiss error",

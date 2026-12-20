@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
+import { isEditorDemo } from "@/lib/editor-mode";
 import { getProjectSectionTitle, groupProjects } from "@/lib/projects";
 import { hasProjectDocument } from "@/lib/project-document";
 import type { AboutProject, SharedProject } from "@/lib/types";
@@ -59,6 +60,7 @@ export default async function Projects({ locale }: { locale: Locale }) {
                   shared={shared}
                   hasSectionHeading={Boolean(title)}
                   liveDemoLabel={liveDemoLabel}
+                  editorDemoLabel={isEditorDemo && shared.id === "jiantao-dev" ? common("buttons.editorDemo") : undefined}
                   githubLabel={githubLabel}
                   documentLabel={common("buttons.document")}
                   locale={locale}
@@ -78,6 +80,7 @@ function ProjectCard({
   shared,
   hasSectionHeading,
   liveDemoLabel,
+  editorDemoLabel,
   githubLabel,
   documentLabel,
   locale,
@@ -87,6 +90,7 @@ function ProjectCard({
   shared: SharedProject;
   hasSectionHeading: boolean;
   liveDemoLabel: string;
+  editorDemoLabel?: string;
   githubLabel: string;
   documentLabel: string;
   locale: Locale;
@@ -98,7 +102,7 @@ function ProjectCard({
     .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
     .filter((group) => group.title && group.items.length);
   const hasDocument = hasProjectDocument(project.document);
-  const hasLinks = Boolean(shared.liveUrl || shared.githubUrl || hasDocument);
+  const hasLinks = Boolean(editorDemoLabel || shared.liveUrl || shared.githubUrl || hasDocument);
   const hasSummary = Boolean(project.description) || hasLinks;
   const hasTechnologies = groups.length > 0;
   const hasDetails = hasSummary || hasTechnologies;
@@ -153,7 +157,11 @@ function ProjectCard({
 
               {hasLinks && (
                 <div className="mt-auto flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                  {shared.liveUrl && (
+                  {editorDemoLabel ? (
+                    <Link href={`/${locale}/dashboard`} prefetch={false} className={cn(buttonVariants(), "w-full sm:w-auto")}>
+                      {editorDemoLabel}
+                    </Link>
+                  ) : shared.liveUrl && (
                     <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
                       {liveDemoLabel}
                     </a>

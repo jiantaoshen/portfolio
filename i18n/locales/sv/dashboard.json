@@ -1,13 +1,15 @@
 {
   "title": {
-    "local": "Lokal innehållsredigerare"
+    "local": "Lokal innehållsredigerare",
+    "demo": "Demoläge"
   },
   "nav": {
     "cv": "CV",
     "portfolio": "Till portfolio"
   },
   "status": {
-    "local": "Lokal"
+    "local": "Lokal",
+    "demo": "Prova att redigera CV:t. Ändringarna finns bara i den här fliken och försvinner när du laddar om sidan eller återställer demon."
   },
   "contentLanguage": {
     "label": "Innehållsspråk"
@@ -19,6 +21,7 @@
   },
   "actions": {
     "saving": "Sparar...",
+    "resetDemo": "Återställ demo",
     "delete": "Ta bort",
     "newProject": "Nytt projekt",
     "dismiss": "Stäng felmeddelande",

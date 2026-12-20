@@ -25,7 +25,7 @@ export default async function Intro({ locale }: IntroProps) {
     <section aria-labelledby="intro-title">
       <h1 id="intro-title">
         {about("hero.titleBefore")}
-        <span className="block text-primary sm:inline">
+        <span className="block text-brand-role sm:inline">
           {about("hero.titleHighlight")}
         </span>
       </h1>

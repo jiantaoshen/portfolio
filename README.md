@@ -90,7 +90,7 @@ Local Dashboard
    Vercel
 ```
 
-Git remains the source of truth. The dashboard is only available for local development and writes changes directly to the project's JSON content files.
+Git remains the source of truth. During local development, the dashboard saves edits to the project's JSON files and supports image uploads. Preview and production builds offer an interactive demo at the same routes. Edits stay in memory, uploads are disabled, and refreshing the page or resetting the demo restores the published content in both languages.
 
 Optional project documents are stored as Plate rich-text JSON in the localized project entries. The public document pages render the content read-only using Plate's static renderer and reuse the project's shared technology groups. The Dashboard edits the selected content language using the existing Save action.
 

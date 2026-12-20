@@ -26,7 +26,7 @@
   --popover: var(--brand-white);
   --popover-foreground: var(--brand-dark);
 
-  --primary: var(--brand-role);
+  --primary: #2563eb;
   --primary-foreground: var(--brand-white);
 
   --secondary: var(--brand-slate);
@@ -519,6 +519,7 @@
   --color-popover-foreground: var(--popover-foreground);
 
   --color-primary: var(--primary);
+  --color-brand-role: var(--brand-role);
   --color-primary-foreground: var(--primary-foreground);
 
   --color-secondary: var(--secondary);
@@ -553,6 +554,10 @@ body {
 
 section {
   @apply p-4 lg:p-8;
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-min-height);
 }
 
 h1 {
