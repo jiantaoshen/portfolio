@@ -13,7 +13,6 @@
             "Next.js",
             "TypeScript",
             "Tailwind CSS",
-            "shadcn/ui",
             "Vercel"
           ]
         },
@@ -24,7 +23,8 @@
             "PostgreSQL",
             "SQL",
             "Hygraph",
-            "SendGrid Email API"
+            "SendGrid Email API",
+            "shadcn/ui"
           ]
         }
       ]
@@ -44,7 +44,7 @@
         }
       ],
       "githubUrl": "https://github.com/jiantaoshen/portfolio",
-      "liveUrl": "https://jiantao.dev/",
+      "liveUrl": "https://jiantao.dev/sv/dashboard",
       "technologyGroups": [
         {
           "id": "frontend",
@@ -52,16 +52,11 @@
             "Next.js",
             "TypeScript",
             "Tailwind CSS",
+            "Vercel",
             "shadcn/ui",
-            "next-intl"
-          ]
-        },
-        {
-          "id": "content-deployment",
-          "items": [
-            "JSON",
-            "Git",
-            "Vercel"
+            "next-intl",
+            "Plate.js",
+            "JSON"
           ]
         }
       ],

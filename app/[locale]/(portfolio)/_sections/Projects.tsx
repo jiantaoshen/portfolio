@@ -1,14 +1,16 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
 
 import { ProjectCarousel } from "@/components/content/ProjectCarousel";
 import { TechList } from "@/components/content/TechList";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
+import { isEditorDemo } from "@/lib/editor-mode";
 import { getProjectSectionTitle, groupProjects } from "@/lib/projects";
+import { hasProjectDocument } from "@/lib/project-document";
 import type { AboutProject, SharedProject } from "@/lib/types";
-import { cn } from "@/lib/utils";
 import { getAboutContent, getProjectsContent } from "@/server/about-content";
 
 export default async function Projects({ locale }: { locale: Locale }) {
@@ -21,13 +23,10 @@ export default async function Projects({ locale }: { locale: Locale }) {
   const otherSectionTitles = Object.entries(about)
     .filter(([key]) => key !== locale)
     .map(([, content]) => content.projects.sectionTitles);
-  const liveDemoLabel = common("buttons.liveDemo");
-  const githubLabel = common("buttons.github");
-  const presentLabel = common("dates.present");
 
   return (
     <section id="projects" aria-labelledby="projects-title">
-      <div className="mb-7 sm:mb-8 min-[1920px]:mb-10">
+      <div className="mb-5 sm:mb-6">
         <h2 id="projects-title" className="text-(length:--section-title-size) font-bold tracking-tight text-foreground">
           {localized.title}
         </h2>
@@ -56,9 +55,8 @@ export default async function Projects({ locale }: { locale: Locale }) {
                   project={localized.items[shared.id]}
                   shared={shared}
                   hasSectionHeading={Boolean(title)}
-                  liveDemoLabel={liveDemoLabel}
-                  githubLabel={githubLabel}
-                  presentLabel={presentLabel}
+                  common={common}
+                  locale={locale}
                 />
               ))}
             </section>
@@ -73,111 +71,79 @@ function ProjectCard({
   project,
   shared,
   hasSectionHeading,
-  liveDemoLabel,
-  githubLabel,
-  presentLabel,
+  locale,
+  common,
 }: {
   project: AboutProject;
   shared: SharedProject;
   hasSectionHeading: boolean;
-  liveDemoLabel: string;
-  githubLabel: string;
-  presentLabel: string;
+  locale: Locale;
+  common: Awaited<ReturnType<typeof getTranslations<"common">>>;
 }) {
   const Heading = hasSectionHeading ? "h4" : "h3";
-  const TechnologyHeading = hasSectionHeading ? "h5" : "h4";
-  const groups = shared.technologyGroups
-    .map((group) => ({ ...group, title: project.technologyCategories?.[group.id] ?? "" }))
-    .filter((group) => group.title && group.items.length);
-  const hasLinks = Boolean(shared.liveUrl || shared.githubUrl);
-  const hasSummary = Boolean(project.description) || hasLinks;
-  const hasTechnologies = groups.length > 0;
-  const hasDetails = hasSummary || hasTechnologies;
-  const images = shared.images ?? [];
+  const { images = [], startDate, endDate, githubUrl, liveUrl } = shared;
+  const editorDemo = isEditorDemo && shared.id === "jiantao-dev";
+  const hasDocument = hasProjectDocument(project.document);
+  const month = new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" });
+  const primaryAction = buttonVariants({ variant: "solid", size: "lg", className: "h-10 px-4" });
+  const secondaryAction = "inline-flex min-h-10 items-center gap-1 font-medium hover:text-primary hover:underline underline-offset-4";
+
+  const technologies = [...new Set(shared.technologyGroups.flatMap((group) => group.items))];
 
   return (
-    <Card className="@container/project gap-0 p-0">
-      <header
-        className={cn(
-          "flex flex-wrap items-center justify-center gap-x-3 gap-y-2 p-5 text-center",
-          (images.length > 0 || hasDetails) && "border-b border-border/30",
+    <Card className="@container/project gap-0 p-0 ring-border/20">
+      <ProjectCarousel images={images} title={project.title} />
+
+      <div className="space-y-4 p-5 @lg/project:p-7">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <Heading className="min-w-0 p-0! text-(length:--project-heading-size)! leading-snug font-bold! tracking-tight text-foreground">
+            {project.title}
+          </Heading>
+          {(startDate || endDate) && (
+            <p className="text-sm text-muted-foreground tabular-nums">
+              {startDate && <time dateTime={startDate}>{month.format(new Date(startDate))}</time>}
+              {startDate && " – "}
+              {endDate ? <time dateTime={endDate}>{month.format(new Date(endDate))}</time> : common("dates.present")}
+            </p>
+          )}
+        </header>
+
+        {project.description && (
+          <p className="max-w-[72ch] text-(length:--project-body-size) leading-relaxed whitespace-pre-line text-slate-600">
+            {project.description}
+          </p>
         )}
-      >
-        <Heading className="min-w-0 p-0! text-(length:--project-heading-size)! font-bold! text-foreground">
-          {project.title}
-        </Heading>
-        <Badge variant="outline" className="font-mono text-xs">
-          {shared.startDate && (
-            <>
-              <time dateTime={shared.startDate}>{shared.startDate}</time>
-              {" - "}
-            </>
-          )}
-          {shared.endDate ? (
-            <time dateTime={shared.endDate}>{shared.endDate}</time>
-          ) : (
-            presentLabel
-          )}
-        </Badge>
-      </header>
 
-      {images.length > 0 && (
-        <div
-          className={cn(
-            "bg-muted/30 p-3 @lg/project:p-4",
-            hasDetails && "border-b border-border/30",
-          )}
-        >
-          <ProjectCarousel images={images} title={project.title} />
-        </div>
-      )}
+        <TechList items={technologies} />
 
-      {hasDetails && (
-        <div className={cn("grid", hasSummary && hasTechnologies && "@lg/project:grid-cols-2")}>
-          {hasSummary && (
-            <div className="flex min-w-0 flex-col gap-4 p-5">
-              {project.description && (
-                <p className="text-(length:--project-body-size) leading-relaxed whitespace-pre-line text-muted-foreground">
-                  {project.description}
-                </p>
-              )}
-
-              {hasLinks && (
-                <div className="mt-auto flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                  {shared.liveUrl && (
-                    <a href={shared.liveUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants(), "w-full sm:w-auto")}>
-                      {liveDemoLabel}
-                    </a>
-                  )}
-                  {shared.githubUrl && (
-                    <a href={shared.githubUrl} target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "outline" }), "w-full sm:w-auto")}>
-                      {githubLabel}
-                    </a>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {hasTechnologies && (
-            <div
-              className={cn(
-                "min-w-0 space-y-4 p-5",
-                hasSummary && "border-t border-border/30 @lg/project:border-l @lg/project:border-t-0",
-              )}
-            >
-              {groups.map((group) => (
-                <div key={group.id} className="space-y-2">
-                  <TechnologyHeading className="p-0! text-sm font-semibold text-foreground sm:text-base">
-                    {group.title}
-                  </TechnologyHeading>
-                  <TechList items={group.items} />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        {(editorDemo || liveUrl || githubUrl || hasDocument) && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1">
+            {editorDemo ? (
+              <Link href={`/${locale}/dashboard`} prefetch={false} className={primaryAction}>
+                {common("buttons.editorDemo")}
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            ) : liveUrl && (
+              <a href={liveUrl} target="_blank" rel="noopener noreferrer" className={primaryAction}>
+                {common("buttons.liveDemo")}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            )}
+            {githubUrl && (
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={secondaryAction}>
+                {common("buttons.github")}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            )}
+            {hasDocument && (
+              <Link href={`/${locale}/projects/${encodeURIComponent(shared.id)}`} className={secondaryAction}>
+                {common("buttons.document")}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        )}
+      </div>
     </Card>
   );
 }

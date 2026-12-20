@@ -1,13 +1,15 @@
 {
   "title": {
-    "local": "Local Content Editor"
+    "local": "Local Content Editor",
+    "demo": "Editor demo"
   },
   "nav": {
     "cv": "CV",
     "portfolio": "Portfolio home"
   },
   "status": {
-    "local": "Local"
+    "local": "Local",
+    "demo": "Try editing the CV. Changes stay in this tab and disappear when you refresh or reset the demo."
   },
   "contentLanguage": {
     "label": "Content language"
@@ -19,6 +21,7 @@
   },
   "actions": {
     "saving": "Saving...",
+    "resetDemo": "Reset demo",
     "delete": "Delete",
     "newProject": "New project",
     "dismiss": "Dismiss error",
@@ -99,7 +102,26 @@
     "category": "Category",
     "categoryPlaceholder": "Frontend / Backend / DevOps",
     "technologiesPlaceholder": "Next.js, TypeScript, Tailwind CSS",
-    "deleteCategory": "Delete technology category"
+    "deleteCategory": "Delete technology category",
+    "document": {
+      "title": "Project document",
+      "hasContent": "Has content",
+      "hint": "Edit the project documentation for the selected language. Leave it empty to hide the technical overview link on the project card.",
+      "placeholder": "Describe the motivation, architecture and technical trade-offs…",
+      "formatting": "Document formatting",
+      "paragraph": "Paragraph",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "code": "Inline code",
+      "bullets": "Bulleted list",
+      "numbered": "Numbered list",
+      "quote": "Quote",
+      "undo": "Undo",
+      "redo": "Redo"
+    }
   },
   "interfaceLanguage": {
     "label": "Interface language"

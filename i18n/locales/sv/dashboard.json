@@ -1,13 +1,15 @@
 {
   "title": {
-    "local": "Lokal innehållsredigerare"
+    "local": "Lokal innehållsredigerare",
+    "demo": "Demoläge"
   },
   "nav": {
     "cv": "CV",
     "portfolio": "Till portfolio"
   },
   "status": {
-    "local": "Lokal"
+    "local": "Lokal",
+    "demo": "Prova att redigera CV:t. Ändringarna finns bara i den här fliken och försvinner när du laddar om sidan eller återställer demon."
   },
   "contentLanguage": {
     "label": "Innehållsspråk"
@@ -19,6 +21,7 @@
   },
   "actions": {
     "saving": "Sparar...",
+    "resetDemo": "Återställ demo",
     "delete": "Ta bort",
     "newProject": "Nytt projekt",
     "dismiss": "Stäng felmeddelande",
@@ -99,7 +102,26 @@
     "category": "Kategori",
     "categoryPlaceholder": "Frontend / Backend / DevOps",
     "technologiesPlaceholder": "Next.js, TypeScript, Tailwind CSS",
-    "deleteCategory": "Ta bort teknikkategori"
+    "deleteCategory": "Ta bort teknikkategori",
+    "document": {
+      "title": "Projektdokument",
+      "hasContent": "Har innehåll",
+      "hint": "Redigera projektdokumentet för valt innehållsspråk. Lämna det tomt för att dölja länken till den tekniska översikten på projektkortet.",
+      "placeholder": "Beskriv syftet, arkitekturen och de tekniska avvägningarna…",
+      "formatting": "Dokumentformatering",
+      "paragraph": "Brödtext",
+      "heading": "Rubrik",
+      "subheading": "Underrubrik",
+      "bold": "Fetstil",
+      "italic": "Kursiv",
+      "underline": "Understruken",
+      "code": "Kod",
+      "bullets": "Punktlista",
+      "numbered": "Numrerad lista",
+      "quote": "Citat",
+      "undo": "Ångra",
+      "redo": "Gör om"
+    }
   },
   "interfaceLanguage": {
     "label": "Gränssnittsspråk"

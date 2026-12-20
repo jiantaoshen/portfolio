@@ -1,3 +1,6 @@
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+
 import Footer from "@/components/page/Footer";
 import Navbar from "@/components/page/Navbar";
 import type { Locale } from "@/i18n/routing";
@@ -13,12 +16,15 @@ export default async function PortfolioLayout({
 }: PortfolioLayoutProps) {
   const { locale } = await params;
   const currentLocale = locale as Locale;
+  const { common } = await getMessages();
 
   return (
-    <div className="flex min-h-screen w-full flex-col">
-      <Navbar locale={currentLocale} />
+    <NextIntlClientProvider messages={{ common }}>
+      <div className="flex min-h-screen w-full flex-col">
+        <Navbar locale={currentLocale} />
         <main className="flex-1">{children}</main>
-      <Footer locale={currentLocale} />
-    </div>
+        <Footer locale={currentLocale} />
+      </div>
+    </NextIntlClientProvider>
   );
 }

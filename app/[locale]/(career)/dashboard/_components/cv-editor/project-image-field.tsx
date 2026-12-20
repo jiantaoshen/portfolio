@@ -16,6 +16,7 @@ import {
   AttachmentTitle,
 } from "@/components/ui/attachment";
 import { Button } from "@/components/ui/button";
+import { isEditorDemo } from "@/lib/editor-mode";
 import { maxProjectImageBytes, maxProjectImages, projectImageTypes } from "@/lib/projects";
 import type { ProjectImage } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -39,8 +40,7 @@ export function ProjectImageField({
   const replaceIndex = useRef<number | undefined>(undefined);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
-  const local = process.env.NODE_ENV === "development";
-  const disabled = !local || uploading || saving;
+  const disabled = isEditorDemo || uploading || saving;
   const full = images.length >= maxProjectImages;
 
   function choose(index?: number) {
@@ -77,6 +77,7 @@ export function ProjectImageField({
       <input
         ref={input}
         type="file"
+        disabled={disabled}
         hidden
         multiple
         accept={projectImageTypes.join(",")}
@@ -114,7 +115,7 @@ export function ProjectImageField({
             {uploading ? t("uploading") : t("title")} ({images.length}/{maxProjectImages})
           </AttachmentTitle>
           <AttachmentDescription className="whitespace-normal">
-            {!local ? t("localOnly") : full ? t("full") : t("hint")}
+            {isEditorDemo ? t("localOnly") : full ? t("full") : t("hint")}
           </AttachmentDescription>
         </AttachmentContent>
         <AttachmentActions>

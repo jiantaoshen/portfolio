@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 
 import type { AboutContent } from "@/lib/types";
 import { routing } from "@/i18n/routing";
+import { isProjectDocument } from "@/lib/project-document";
 import { writeLocalContent } from "@/server/local-content";
 
 export const runtime = "nodejs";
@@ -63,6 +64,12 @@ export async function PUT(request: Request, { params }: RouteContext) {
         status: 400,
       },
     );
+  }
+
+  if (!content?.projects?.items || Object.values(content.projects.items).some(
+    (project) => project?.document !== undefined && !isProjectDocument(project.document),
+  )) {
+    return NextResponse.json({ error: "Invalid project document." }, { status: 400 });
   }
 
   const filePath = path.join(

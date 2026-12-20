@@ -24,7 +24,7 @@ export default async function Skills({ locale }: SkillsProps) {
           if (!title) return null;
 
           return (
-            <div key={group ? `skill-${group.id}` : "languages"} className="grid gap-3 min-[2560px]:gap-4">
+            <div key={group ? `skill-${group.id}` : "languages"} className="grid gap-1.5">
               <h3 className="text-sm font-bold text-foreground min-[1920px]:text-base min-[2560px]:text-lg">{title}</h3>
               <TechList items={group?.items ?? languageNames} />
             </div>

@@ -21,7 +21,6 @@ const badgeVariants = cva(
       },
       size: {
         default: "h-5 px-2 py-0.5 text-xs whitespace-nowrap",
-        tech: "min-h-[var(--tech-badge-height)] max-w-full px-[var(--tech-badge-padding-x)] py-1 font-mono text-[length:var(--tech-badge-font-size)] whitespace-normal [overflow-wrap:anywhere]",
       },
     },
     defaultVariants: {

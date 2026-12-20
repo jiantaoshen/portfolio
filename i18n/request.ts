@@ -1,49 +1,30 @@
 import * as rootParams from "next/root-params";
+import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
 
-import {hasLocale} from "next-intl";
+import { routing } from "./routing";
 
-import {getRequestConfig} from "next-intl/server";
+export default getRequestConfig(async ({ locale: overrideLocale }) => {
+  const requestedLocale = overrideLocale ?? (await rootParams.locale());
+  const locale = hasLocale(routing.locales, requestedLocale)
+    ? requestedLocale
+    : routing.defaultLocale;
 
-import {routing} from "./routing";
+  const [{ default: about }, { default: common }] = await Promise.all([
+    import(`./locales/${locale}/about.json`),
+    import(`./locales/${locale}/common.json`),
+  ]);
 
-
-export default getRequestConfig(async ({locale: overrideLocale}) => {
-    const paramLocale = await rootParams.locale();
-    const requestedLocale = overrideLocale ?? paramLocale;
-
-    const locale =
-      requestedLocale && hasLocale(routing.locales, requestedLocale)
-        ? requestedLocale
-        : routing.defaultLocale;
-
-
-    const [about, common, dashboard] =
-      await Promise.all([
-        import(
-          `./locales/${locale}/about.json`
-        ),
-
-        import(
-          `./locales/${locale}/common.json`
-        ),
-        
-        import(
-          `./locales/${locale}/dashboard.json`
-        ),
-      ]);
-
-
-    return {
-      locale,
-
-      messages: {
-        about: about.default,
-
-        common: common.default,
-
-
-        dashboard: dashboard.default,
+  // Plate documents are content and cannot be parsed as ICU messages.
+  return {
+    locale,
+    messages: {
+      about: {
+        hero: about.hero,
+        about: about.about,
+        education: about.education,
       },
-    };
-  },
-);
+      common,
+    },
+  };
+});

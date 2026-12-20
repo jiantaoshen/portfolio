@@ -32,11 +32,11 @@ export default async function Education({ locale }: EducationProps) {
         {about("education.title")}
       </h2>
 
-      <div className="grid gap-0 border-b border-border">
+      <div className="grid">
         {educationItems.map((item) => (
           <article
             key={`${item.period}-${item.degree}`}
-            className="border-t border-border py-6 first:pt-0 first:border-t-0 min-[1920px]:py-7"
+            className="border-t border-border/20 py-6 first:pt-0 first:border-t-0 min-[1920px]:py-7"
           >
             <p className="font-mono text-xs font-semibold text-primary min-[1920px]:text-sm">
               {item.period}
@@ -65,7 +65,7 @@ export default async function Education({ locale }: EducationProps) {
                     href={item.thesisUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-primary transition-colors shadow-primary shadow-md border-border hover:text-primary-foreground hover:bg-primary"
+                    className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-current"
                   >
                     {item.thesis}
                   </a>

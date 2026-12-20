@@ -4,33 +4,146 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Fullstack mjukvaruutvecklare med en masterexamen i robotik."
+    "description": "Jag är fullstackutvecklare och bygger webbappar. Jag är mycket intresserad av att bygga och underhålla webbapplikationer, AI-system och IoT-system."
   },
   "projects": {
     "title": "Erfarenhet",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
         "title": "Praktik som fullstackutvecklare på SEKOTTA, Malmö",
-        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser utifrån kundkrav.\n1. Vi utvecklade och driftsatte en marknadsföringssajt åt BNI Broman i Lund med Next.js och Hygraph på Vercel. Länk till hemsidan\n2. Vi utvecklade en bostadssajt med Supabase databas",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
-        }
+        },
+        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser åt kunder. Vi utvecklade en marknadsföringssajt åt BNI Broman i Lund med Next.js och Hygraph och driftsatte den på Vercel. För en bostadssajt använde vi en databas i Supabase."
       },
       "jiantao-dev": {
         "title": "jiantao.dev - Personlig portfolio",
-        "description": "Byggde en tvåspråkig portfolio för att visa mina projekt och erfarenheter. Innehållet kan bara redigeras lokalt via en egen dashboard som sparar ändringarna i JSON-filer.\nDashboard: https://jiantao.dev/sv/dashboard",
         "technologyCategories": {
-          "frontend": "Frontend",
-          "content-deployment": "Innehåll och drift"
-        }
+          "frontend": "Frontend"
+        },
+        "document": [
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Varför jag byggde projektet"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Jag ville skapa en portfolio som snabbt besvarar tre frågor: vem jag är, vad jag har byggt och var mer information finns. Den finns på svenska och engelska och håller det publika CV:t kortfattat."
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Arkitektur och innehållsflöde"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Portfolion läser strukturerade JSON-filer. Vid lokal utveckling sparar redigeraren ändringar i filerna. Git versionshanterar innehållet och Vercel driftsätter webbplatsen. Besökare kan prova redigeraren i demoläge utan att ändra det publicerade innehållet."
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "children": [
+              {
+                "text": "Lokal dashboard → JSON → Git → Vercel"
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "Tekniska val och avvägningar"
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "JSON i stället för en databas"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Innehållet är strukturerat, har liten omfattning och uppdateras sällan. JSON kräver ingen databasinfrastruktur och fungerar bra med Git och next-intl. Nackdelen är att samtidiga redigeringar, komplexa frågor och realtidssynkronisering inte stöds."
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "Next.js i stället för Astro"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "En tidigare Astro-version presterade bättre i mobila Lighthouse-tester (LCP 0,8 s mot 1,5 s för Next.js). Jag valde Next.js för att fördjupa mina kunskaper inom React och Next.js. Den extra mängden JavaScript gör att prestanda behöver följas upp."
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "children": [
+              {
+                "text": "Kortfattad dokumentation i stället för en blogg"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "Att underhålla blogg, fallstudier och separata README-filer skapade dubbelarbete. Här beskriver jag de viktigaste tekniska besluten, medan mer detaljerad utvecklingshistorik finns på GitHub."
+              }
+            ]
+          },
+          {
+            "type": "h2",
+            "children": [
+              {
+                "text": "UI och responsiv design"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "text": "shadcn/ui tillhandahåller UI-komponenter, Tailwind CSS hanterar layouten och gemensamma CSS-variabler definierar responsiva designtokens. Gränssnittet blir konsekvent utan att hela sidan skalas."
+              }
+            ]
+          }
+        ],
+        "description": "Byggde en tvåspråkig portfolio med en egen redigerare. Jag redigerar mitt CV och mina projektbeskrivningar lokalt, sparar dem som JSON och publicerar ändringarna via Git."
       },
       "timewarp-eskilstuna": {
         "title": "Webbplats för Spelföreningen Timewarp Eskilstuna",
-        "description": "Byggde en marknadsföringssajt i webbplattformen cPanel, anpassade delar av sajten med HTML och CSS och publicerade den hos ett svenskt webbhotell.",
         "technologyCategories": {
           "frontend": "Frontend"
-        }
+        },
+        "description": "Byggde en marknadsföringssajt i webbplattformen cPanel, anpassade delar av sajten med HTML och CSS och publicerade den hos ett svenskt webbhotell."
       }
     }
   },

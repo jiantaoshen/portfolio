@@ -1,9 +1,12 @@
 {
+  "homeTitle": "Jiantao Shen | Full-stack Developer",
   "buttons": {
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "liveDemo": "Live",
-    "viewProjects": "View Projects"
+    "liveDemo": "Visit site",
+    "editorDemo": "Editor demo",
+    "viewProjects": "View Projects",
+    "document": "Technical overview"
   },
   "socialLinks": "Social links",
   "projectImage": {
@@ -27,5 +30,11 @@
     "title": "This page doesn't exist.",
     "description": "The page may have been moved, removed or the address may be incorrect.",
     "home": "Back to Home"
+  },
+  "projectDocument": {
+    "contents": "On this page",
+    "back": "Back to projects",
+    "techStack": "Tech stack",
+    "unavailable": "This project document is not available in this language yet."
   }
 }

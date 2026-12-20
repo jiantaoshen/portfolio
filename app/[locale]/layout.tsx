@@ -1,13 +1,14 @@
 import "@/app/globals.css";
 
 import type { Metadata } from "next";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site-metadata";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "JIANTAO.dev",
   icons: { icon: "/favicon-js.svg" },
 };
@@ -34,11 +36,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} data-scroll-behavior="smooth">
       <body>
-        <NextIntlClientProvider>
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </NextIntlClientProvider>
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

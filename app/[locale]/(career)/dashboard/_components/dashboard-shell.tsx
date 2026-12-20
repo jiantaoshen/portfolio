@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/page/Navbar";
+import { isEditorDemo } from "@/lib/editor-mode";
 import type { Locale } from "@/lib/locales";
 
 interface DashboardShellProps {
@@ -19,7 +20,7 @@ export function DashboardShell({ actionError, onDismissError, children }: Dashbo
   return (
     <div className="dashboard-shell min-h-screen text-foreground">
       {/* Dashboard uses the same visual Navbar system as the public Portfolio. */}
-      <Navbar locale={locale} title = {t("title.local")}/>
+      <Navbar locale={locale} title={t(isEditorDemo ? "title.demo" : "title.local")} />
 
       <main>
         {/* Save errors are shown globally above the editor content. */}
