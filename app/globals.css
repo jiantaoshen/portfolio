@@ -95,12 +95,6 @@
   --cta-padding-x: 1.25rem;
   --cta-font-size: 0.875rem;
 
-  /* ---------- Technology badges ---------- */
-
-  --tech-badge-height: 2rem;
-  --tech-badge-padding-x: 0.75rem;
-  --tech-badge-font-size: 0.75rem;
-
   /* =========================================
      shadcn/ui primitive sizing
 
@@ -227,11 +221,6 @@
     --cta-height: 3.25rem;
     --cta-padding-x: 1.5rem;
     --cta-font-size: 1rem;
-
-    /* Technology badges */
-    --tech-badge-height: 2.25rem;
-    --tech-badge-padding-x: 0.8rem;
-    --tech-badge-font-size: 0.8125rem;
   }
 }
 
@@ -272,11 +261,6 @@
     --cta-height: 3.5rem;
     --cta-padding-x: 1.75rem;
     --cta-font-size: 1.0625rem;
-
-    /* Technology badges */
-    --tech-badge-height: 2.5rem;
-    --tech-badge-padding-x: 0.9rem;
-    --tech-badge-font-size: 0.875rem;
   }
 }
 
@@ -313,11 +297,6 @@
     --cta-height: 3.75rem;
     --cta-padding-x: 2rem;
     --cta-font-size: 1.125rem;
-
-    /* Technology badges */
-    --tech-badge-height: 2.75rem;
-    --tech-badge-padding-x: 1rem;
-    --tech-badge-font-size: 0.9375rem;
   }
 }
 

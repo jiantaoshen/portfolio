@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
 import { ProjectCarousel } from "@/components/content/ProjectCarousel";
-import { Badge } from "@/components/ui/badge";
+import { TechList } from "@/components/content/TechList";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
@@ -114,15 +114,7 @@ function ProjectCard({
           </p>
         )}
 
-        {technologies.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {technologies.map((item) => (
-              <Badge key={item} variant="ghost" size="tech" className="rounded-md bg-slate-100 px-2.5 text-slate-700">
-                {item}
-              </Badge>
-            ))}
-          </div>
-        )}
+        <TechList items={technologies} />
 
         {(editorDemo || liveUrl || githubUrl || hasDocument) && (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1">
