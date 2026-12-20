@@ -106,7 +106,7 @@
     "document": {
       "title": "Projektdokument",
       "hasContent": "Har innehåll",
-      "hint": "Redigera projektdokumentet för valt innehållsspråk. Lämna det tomt för att dölja knappen Dokument.",
+      "hint": "Redigera projektdokumentet för valt innehållsspråk. Lämna det tomt för att dölja länken till den tekniska översikten på projektkortet.",
       "placeholder": "Beskriv syftet, arkitekturen och de tekniska avvägningarna…",
       "formatting": "Dokumentformatering",
       "paragraph": "Brödtext",

@@ -69,7 +69,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <Projects locale={currentLocale} />
         </div>
 
-        <div className="lg:border-l-4 border-accent/50">
+        <div className="border-border/20 lg:border-l">
           <Skills locale={currentLocale} />
           <Education locale={currentLocale} />
         </div>

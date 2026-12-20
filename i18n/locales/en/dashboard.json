@@ -106,7 +106,7 @@
     "document": {
       "title": "Project document",
       "hasContent": "Has content",
-      "hint": "Edit the detailed project documentation for the selected content language. Leave it empty to hide the Document button.",
+      "hint": "Edit the project documentation for the selected language. Leave it empty to hide the technical overview link on the project card.",
       "placeholder": "Describe the motivation, architecture and technical trade-offs…",
       "formatting": "Document formatting",
       "paragraph": "Paragraph",

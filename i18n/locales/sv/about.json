@@ -4,7 +4,7 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Fullstack mjukvaruutvecklare med en masterexamen i robotik."
+    "description": "Jag är fullstackutvecklare och bygger webbappar. Jag är mycket intresserad av att bygga och underhålla webbapplikationer, AI-system och IoT-system."
   },
   "projects": {
     "title": "Erfarenhet",
@@ -15,13 +15,12 @@
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & databas"
         },
-        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser utifrån kundkrav.\n1. Vi byggde en marknadsföringssajt åt BNI Broman i Lund med Next.js och Hygraph och driftsatte den på Vercel.\n2. Vi byggde en bostadssajt med en databas i Supabase."
+        "description": "Med stöd av en mentor byggde jag och två kollegor två webbplatser åt kunder. Vi utvecklade en marknadsföringssajt åt BNI Broman i Lund med Next.js och Hygraph och driftsatte den på Vercel. För en bostadssajt använde vi en databas i Supabase."
       },
       "jiantao-dev": {
         "title": "jiantao.dev - Personlig portfolio",
         "technologyCategories": {
-          "frontend": "Frontend",
-          "content-deployment": "Innehåll och drift"
+          "frontend": "Frontend"
         },
         "document": [
           {

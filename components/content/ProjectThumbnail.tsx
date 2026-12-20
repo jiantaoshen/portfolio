@@ -32,16 +32,16 @@ export function ProjectThumbnail({
         aria-label={label}
         title={label}
         className={cn(
-          "relative flex size-full min-w-0 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-primary",
-          compact ? "-outline-offset-2" : "bg-foreground/[0.03] shadow-sm ring-1 ring-foreground/10 transition-shadow hover:shadow-md",
+          "relative flex size-full min-w-0 cursor-zoom-in items-center justify-center overflow-hidden -outline-offset-2 focus-visible:outline-2 focus-visible:outline-primary",
+          compact && "rounded-lg",
         )}
       >
         <Image
           src={image.src}
           alt=""
           fill
-          sizes={compact ? "112px" : "(max-width: 640px) 90vw, 576px"}
-          className="object-contain"
+          sizes={compact ? "112px" : "(min-width: 1536px) 1040px, (min-width: 1024px) 70vw, 100vw"}
+          className={compact ? "object-contain" : "object-cover object-top"}
           draggable={false}
         />
         {!compact && (

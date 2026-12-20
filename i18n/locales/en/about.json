@@ -4,25 +4,23 @@
     "titleHighlight": "Jiantao Shen"
   },
   "about": {
-    "description": "Full stack developer with an M.Sc. in Robotics."
+    "description": "I’m a full-stack developer building web apps. I’m very interested in building and maintaining web applications, AI systems and IoT systems."
   },
   "projects": {
     "title": "Experience",
     "items": {
       "project_42f3daeb-fc3e-469f-9859-e6e8770ce8d3": {
-        "title": "Full-Stack Developer intern at SEKOTTA, Malmö",
-        "description": "With guidance from a mentor, two colleagues and I built two websites for clients.\n1. We built a marketing website for BNI Broman in Lund using Next.js and Hygraph and deployed it on Vercel.\n2. We built a real estate website using Supabase for the database.",
+        "title": "Full-Stack Developer Intern at SEKOTTA, Malmö",
         "technologyCategories": {
           "project-tech_987d1a8b-b0ae-407c-9930-fc619a7ef517": "Frontend",
           "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6": "Backend & Database"
-        }
+        },
+        "description": "I worked with two colleagues and a mentor on two client sites. We built a marketing site for BNI Broman in Lund with Next.js and Hygraph and deployed it on Vercel. For a real estate site, we used Supabase to manage the database."
       },
       "jiantao-dev": {
         "title": "jiantao.dev - Personal portfolio",
-        "description": "Built a bilingual portfolio with a custom editor. I edit my CV and project descriptions locally, save them as JSON and publish changes through Git.",
         "technologyCategories": {
-          "frontend": "Frontend",
-          "content-deployment": "Content and deployment"
+          "frontend": "Frontend"
         },
         "document": [
           {
@@ -137,14 +135,15 @@
               }
             ]
           }
-        ]
+        ],
+        "description": "Built a bilingual portfolio with a custom editor. I edit my CV and project descriptions locally, save them as JSON and publish changes through Git."
       },
       "timewarp-eskilstuna": {
         "title": "Website for the Timewarp Eskilstuna Gaming Association",
-        "description": "Built a promotional website on the cPanel platform, customized parts of the site with HTML and CSS, and deployed it to a Swedish web host.",
         "technologyCategories": {
           "frontend": "Frontend"
-        }
+        },
+        "description": "Built a promotional website on the cPanel platform, customized parts of the site with HTML and CSS, and deployed it to a Swedish web host."
       }
     }
   },

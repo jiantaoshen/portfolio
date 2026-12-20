@@ -2,10 +2,10 @@
   "buttons": {
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "liveDemo": "Live",
+    "liveDemo": "Visit site",
     "editorDemo": "Editor demo",
     "viewProjects": "View Projects",
-    "document": "Document"
+    "document": "Technical overview"
   },
   "socialLinks": "Social links",
   "projectImage": {

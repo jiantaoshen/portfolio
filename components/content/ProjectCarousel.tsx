@@ -14,6 +14,9 @@ import {
 } from "@/components/ui/carousel";
 import type { ProjectImage } from "@/lib/types";
 
+const arrowStyle =
+  "size-9 border-black/10 bg-white/95 text-slate-900 shadow-md hover:bg-white disabled:pointer-events-auto disabled:cursor-default disabled:opacity-60 @lg/project:size-11";
+
 type Props = {
   images: ProjectImage[];
   title: string;
@@ -42,11 +45,11 @@ function ProjectSlides({ images, title }: Props) {
         {images.map((image, index) => (
           <CarouselItem
             key={index}
-            className="p-1"
+            className="pl-0"
             aria-label={t("position", { current: index + 1, total: images.length })}
             inert={index !== selected}
           >
-            <div className="aspect-video">
+            <div className="aspect-[12/5] w-full max-h-80">
               <ProjectThumbnail
                 image={image}
                 title={title}
@@ -58,23 +61,23 @@ function ProjectSlides({ images, title }: Props) {
         ))}
       </CarouselContent>
       {images.length > 1 && (
-        <div className="mt-2 flex items-center justify-center gap-3">
+        <>
           <CarouselPrevious
             aria-label={t("previous")}
-            className="static m-0 size-9"
+            className={`left-2 @lg/project:left-4 ${arrowStyle}`}
           />
           <span
             role="status"
             aria-label={t("position", { current: selected + 1, total: images.length })}
-            className="min-w-10 text-center font-mono text-xs text-muted-foreground"
+            className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-2.5 py-1 text-xs text-white tabular-nums @lg/project:bottom-3"
           >
             {selected + 1} / {images.length}
           </span>
           <CarouselNext
             aria-label={t("next")}
-            className="static m-0 size-9"
+            className={`right-2 @lg/project:right-4 ${arrowStyle}`}
           />
-        </div>
+        </>
       )}
     </>
   );
@@ -89,7 +92,7 @@ export function ProjectCarousel({ images, title }: Props) {
     <Carousel
       aria-label={t("gallery", { title })}
       opts={{ align: "start" }}
-      className="mx-auto w-full max-w-xl"
+      className="w-full border-b border-border/15 bg-slate-50"
     >
       <ProjectSlides images={images} title={title} />
     </Carousel>

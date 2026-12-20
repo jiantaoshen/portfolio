@@ -69,7 +69,7 @@ export default async function ProjectDocumentPage({ params }: Props) {
             {project.endDate ? <time dateTime={project.endDate}>{project.endDate}</time> : t("dates.present")}
           </p>
           <div className="flex flex-wrap gap-2">
-            {project.liveUrl && <a className={buttonVariants()} href={project.liveUrl} target="_blank" rel="noopener noreferrer">{t("buttons.liveDemo")}</a>}
+            {project.liveUrl && <a className={buttonVariants({ variant: "solid" })} href={project.liveUrl} target="_blank" rel="noopener noreferrer">{t("buttons.liveDemo")}</a>}
             {project.githubUrl && <a className={buttonVariants({ variant: "outline" })} href={project.githubUrl} target="_blank" rel="noopener noreferrer">{t("buttons.github")}</a>}
           </div>
         </header>

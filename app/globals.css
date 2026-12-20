@@ -103,7 +103,7 @@
   /* ---------- Projects ---------- */
 
   --project-heading-size: 1.125rem;
-  --project-body-size: 0.875rem;
+  --project-body-size: 1rem;
 
   /* ---------- Education ---------- */
 
@@ -220,7 +220,7 @@
 
     --hero-padding-y: 3.5rem;
     --h1-title-size: 3.25rem;
-    --hero-description-size: 1.5rem;
+    --hero-description-size: 1.25rem;
 
     --footer-logo-height: 1.625rem;
   }
@@ -262,7 +262,7 @@
     --h1-title-max-width: 58rem;
     --h1-title-size: 3.75rem;
     --hero-description-max-width: 48rem;
-    --hero-description-size: 1.5rem;
+    --hero-description-size: 1.375rem;
 
     /* Sections */
     --section-title-size: 2.75rem;
@@ -318,7 +318,7 @@
     --h1-title-max-width: 66rem;
     --h1-title-size: 4rem;
     --hero-description-max-width: 54rem;
-    --hero-description-size: 1.625rem;
+    --hero-description-size: 1.5rem;
 
     /* Sections */
     --section-title-size: 3rem;
@@ -374,7 +374,7 @@
     --h1-title-max-width: 74rem;
     --h1-title-size: 4.25rem;
     --hero-description-max-width: 60rem;
-    --hero-description-size: 1.875rem;
+    --hero-description-size: 1.625rem;
 
     /* Sections */
     --section-title-size: 3.5rem;

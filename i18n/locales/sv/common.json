@@ -2,10 +2,10 @@
   "buttons": {
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "liveDemo": "Live",
+    "liveDemo": "Besök webbplatsen",
     "editorDemo": "Prova redigeraren",
     "viewProjects": "Visa projekt",
-    "document": "Dokument"
+    "document": "Teknisk översikt"
   },
   "socialLinks": "Sociala länkar",
   "projectImage": {
