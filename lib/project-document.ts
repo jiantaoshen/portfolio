@@ -1,4 +1,6 @@
 import type { Value } from "platejs";
+import { locales } from "@/lib/locales";
+import type { AboutByLocale } from "@/lib/types";
 
 export type ProjectHeading = {
   id: string;
@@ -38,4 +40,8 @@ export function hasProjectDocument(value?: Value): value is Value {
   return isProjectDocument(value) && value.some((block) => block.children.some(
     (child) => typeof child.text === "string" && child.text.trim().length > 0,
   ));
+}
+
+export function getProjectDocumentLocales(about: AboutByLocale, id: string) {
+  return locales.filter((locale) => hasProjectDocument(about[locale].projects.items[id]?.document));
 }

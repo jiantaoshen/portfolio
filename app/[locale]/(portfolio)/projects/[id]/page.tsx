@@ -7,8 +7,9 @@ import { ProjectDocument } from "@/components/content/ProjectDocument";
 import { ProjectTableOfContents } from "@/components/content/ProjectTableOfContents";
 import { TechList } from "@/components/content/TechList";
 import { buttonVariants } from "@/components/ui/button";
-import { isLocale, locales, localeMeta } from "@/lib/locales";
-import { getDocumentHeadings, hasProjectDocument, type ProjectHeading } from "@/lib/project-document";
+import { isLocale, localeMeta } from "@/lib/locales";
+import { getDocumentHeadings, getProjectDocumentLocales, hasProjectDocument, type ProjectHeading } from "@/lib/project-document";
+import { pageMetadata } from "@/lib/site-metadata";
 import { getAboutContent, getProjectsContent } from "@/server/about-content";
 import bundledProjects from "@/i18n/shared/projects.json";
 import { cn } from "@/lib/utils";
@@ -25,15 +26,25 @@ async function getProject(params: Props["params"]) {
   const [about, shared] = await Promise.all([getAboutContent(), getProjectsContent()]);
   const project = shared.items.find((item) => item.id === id);
   const localized = about[locale].projects.items[id];
-  const availableLocales = locales.filter((language) => hasProjectDocument(about[language].projects.items[id]?.document));
+  const availableLocales = getProjectDocumentLocales(about, id);
   if (!project || !availableLocales.length) notFound();
   const title = localized?.title || about[availableLocales[0]].projects.items[id].title;
   return { locale, id, localized, project, title, availableLocales };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { title } = await getProject(params);
-  return { title: `${title} | jiantao.dev` };
+  const { locale, id, localized, title, availableLocales } = await getProject(params);
+  if (!availableLocales.includes(locale)) {
+    return { title, robots: { index: false } };
+  }
+  const t = await getTranslations({ locale, namespace: "common" });
+  return pageMetadata({
+    locale,
+    title: `${title} | ${t("buttons.document")}`,
+    description: localized.description,
+    availableLocales,
+    projectId: id,
+  });
 }
 
 export default async function ProjectDocumentPage({ params }: Props) {

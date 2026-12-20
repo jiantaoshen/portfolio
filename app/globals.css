@@ -23,9 +23,6 @@
   --card: var(--brand-white);
   --card-foreground: var(--brand-dark);
 
-  --popover: var(--brand-white);
-  --popover-foreground: var(--brand-dark);
-
   --primary: #2563eb;
   --primary-foreground: var(--brand-white);
 
@@ -35,11 +32,7 @@
   --muted: var(--brand-white);
   --muted-foreground: var(--brand-slate);
 
-  --accent: var(--brand-slate);
-  --accent-foreground: var(--brand-dark);
-
   --destructive: #dc2626;
-  --destructive-foreground: #ffffff;
 
   --border: var(--brand-slate);
   --input: var(--brand-slate);
@@ -53,17 +46,6 @@
      media queries below change their values.
      ========================================= */
 
-  /* ---------- Page ---------- */
-
-  /* Main content maximum width. */
-  --page-max-width: 72rem;
-
-  /* Left / right page padding. */
-  --page-padding-x: 1.25rem;
-
-  /* Vertical spacing for major sections. */
-  --section-padding-y: 5rem;
-
   /* ---------- Navbar ---------- */
 
   /* Minimum Navbar height. */
@@ -76,9 +58,6 @@
   --nav-link-size: 0.875rem;
 
   /* ---------- Hero ---------- */
-
-  /* Hero vertical spacing. */
-  --hero-padding-y: 2rem;
 
   /* Prevent the Hero title from becoming too wide. */
   --h1-title-max-width: 56rem;
@@ -97,22 +76,12 @@
   /* Skills / Projects / Education heading size. */
   --section-title-size: 1.875rem;
 
-  /* Vertical padding used by row-based content. */
-  --row-padding-y: 1.75rem;
-
   /* ---------- Projects ---------- */
 
   --project-heading-size: 1.125rem;
   --project-body-size: 1rem;
 
-  /* ---------- Education ---------- */
-
-  --education-body-size: 0.875rem;
-
   /* ---------- Footer ---------- */
-
-  /* Footer SVG logo height. */
-  --footer-logo-height: 1.375rem;
 
   /* GitHub / LinkedIn link size. */
   --footer-link-size: 0.875rem;
@@ -166,7 +135,6 @@
 
   /* Label */
   --ui-label-font-size: 0.875rem;
-  --brand: oklch(0.623 0.214 259.815);
 }
 
 /* =========================================
@@ -176,20 +144,14 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-padding-y: 6rem;
-
     --nav-logo-height: 1.625rem;
 
-    --hero-padding-y: 2.5rem;
     --h1-title-size: 3rem;
     --hero-description-size: 1.125rem;
 
     --section-title-size: 2.25rem;
-    --row-padding-y: 2rem;
 
     --project-heading-size: 1.25rem;
-
-    --footer-logo-height: 1.5rem;
   }
 }
 
@@ -202,7 +164,6 @@
   :root {
     --nav-logo-height: 1.75rem;
 
-    --hero-padding-y: 3rem;
     --hero-description-size: 1.25rem;
   }
 }
@@ -214,15 +175,9 @@
 
 @media (min-width: 1024px) {
   :root {
-    --section-padding-y: 7rem;
-
     --nav-logo-height: 1.875rem;
 
-    --hero-padding-y: 3.5rem;
     --h1-title-size: 3.25rem;
-    --hero-description-size: 1.25rem;
-
-    --footer-logo-height: 1.625rem;
   }
 }
 
@@ -248,12 +203,6 @@
 
 @media (min-width: 1536px) {
   :root {
-    /* 90rem = 1440px */
-    --page-max-width: 90rem;
-    --page-padding-x: 2rem;
-
-    --section-padding-y: 7.5rem;
-
     /* Navbar */
     --nav-logo-height: 2.125rem;
     --nav-link-size: 0.95rem;
@@ -266,17 +215,12 @@
 
     /* Sections */
     --section-title-size: 2.75rem;
-    --row-padding-y: 2.25rem;
 
     /* Projects */
     --project-heading-size: 1.375rem;
     --project-body-size: 1.0625rem;
 
-    /* Education */
-    --education-body-size: 1.0625rem;
-
     /* Footer */
-    --footer-logo-height: 1.75rem;
     --footer-link-size: 1rem;
 
     /* CTA */
@@ -302,19 +246,12 @@
 
 @media (min-width: 1920px) {
   :root {
-    /* 104rem = 1664px */
-    --page-max-width: 104rem;
-    --page-padding-x: 3rem;
-
-    --section-padding-y: 8.5rem;
-
     /* Navbar */
     --nav-min-height: 5.5rem;
     --nav-logo-height: 2.375rem;
     --nav-link-size: 1.0625rem;
 
     /* Hero */
-    --hero-padding-y: 4rem;
     --h1-title-max-width: 66rem;
     --h1-title-size: 4rem;
     --hero-description-max-width: 54rem;
@@ -327,11 +264,7 @@
     --project-heading-size: 1.5rem;
     --project-body-size: 1.125rem;
 
-    /* Education */
-    --education-body-size: 1.125rem;
-
     /* Footer */
-    --footer-logo-height: 2rem;
     --footer-link-size: 1.0625rem;
     --footer-copy-size: 0.875rem;
 
@@ -358,19 +291,12 @@
 
 @media (min-width: 2560px) {
   :root {
-    /* 108rem = 1728px */
-    --page-max-width: 108rem;
-    --page-padding-x: 4rem;
-
-    --section-padding-y: 10rem;
-
     /* Navbar */
     --nav-min-height: 6rem;
     --nav-logo-height: 2.625rem;
     --nav-link-size: 1.125rem;
 
     /* Hero */
-    --hero-padding-y: 4.5rem;
     --h1-title-max-width: 74rem;
     --h1-title-size: 4.25rem;
     --hero-description-max-width: 60rem;
@@ -378,17 +304,10 @@
 
     /* Sections */
     --section-title-size: 3.5rem;
-    --row-padding-y: 3rem;
 
     /* Projects */
     --project-heading-size: 1.625rem;
     --project-body-size: 1.25rem;
-
-    /* Education */
-    --education-body-size: 1.25rem;
-
-    /* Footer */
-    --footer-logo-height: 2.25rem;
 
     /* CTA */
     --cta-height: 3.75rem;
@@ -515,9 +434,6 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-brand-role: var(--brand-role);
   --color-primary-foreground: var(--primary-foreground);
@@ -528,16 +444,11 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand: var(--brand);
 }
 
 /* =========================================
@@ -612,8 +523,4 @@ select {
   html {
     scroll-behavior: auto;
   }
-}
-/*---break---*/
-.dark {
-  --brand: oklch(0.707 0.165 254.624);
 }
