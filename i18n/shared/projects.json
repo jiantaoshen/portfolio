@@ -13,7 +13,12 @@
             "Next.js",
             "TypeScript",
             "Tailwind CSS",
-            "Vercel",
+            "Vercel"
+          ]
+        },
+        {
+          "id": "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6",
+          "items": [
             "Supabase",
             "PostgreSQL",
             "SQL",
@@ -21,10 +26,6 @@
             "SendGrid Email API",
             "shadcn/ui"
           ]
-        },
-        {
-          "id": "project-tech_421b42e5-da37-4f7d-9434-42e05f08ebc6",
-          "items": []
         }
       ]
     },
@@ -55,8 +56,7 @@
             "shadcn/ui",
             "next-intl",
             "Plate.js",
-            "JSON",
-            "Git"
+            "JSON"
           ]
         }
       ],
